@@ -3,7 +3,11 @@ import path from 'node:path';
 import { calibrateBase, computeComfort } from './comfort-model.mjs';
 
 const BASE_URL = 'https://emoweb.dk/EMOData/EMOData.svc';
-const OUTPUT_FILE = path.resolve('public/data/dk.json');
+const OUTPUT_FILE = path.resolve(process.env.EMO_OUTPUT ?? 'public/data/dk.json');
+/** Optional folder: one JSON file per tile + resume on re-run. */
+const CHECKPOINT_DIR = process.env.EMO_CHECKPOINT_DIR
+  ? path.resolve(process.env.EMO_CHECKPOINT_DIR)
+  : null;
 /** south,west,north,east — default: central Copenhagen. */
 const BBOX = (process.env.EMO_BBOX ?? '55.6600,12.5000,55.7100,12.6200').split(',').map(Number);
 const PAGE_SIZE = Math.min(Math.max(Number(process.env.EMO_PAGE_SIZE ?? 500), 1), 1000);
@@ -11,6 +15,10 @@ const PAGE_SIZE = Math.min(Math.max(Number(process.env.EMO_PAGE_SIZE ?? 500), 1)
 const MAX_AREA = Number(process.env.EMO_MAX_AREA ?? 0.55);
 const MAX_PAGES_PER_TILE = Number(process.env.EMO_MAX_PAGES ?? 200);
 const REQUEST_PAUSE_MS = Number(process.env.EMO_PAUSE_MS ?? 200);
+
+function tileCheckpointPath(index) {
+  return path.join(CHECKPOINT_DIR, `tile-${String(index + 1).padStart(3, '0')}.json`);
+}
 
 function loadEnvFile() {
   try {
@@ -120,24 +128,42 @@ async function fetchPage(authorization, tile, pageNumber) {
     pageSize: String(PAGE_SIZE),
   });
   for (let attempt = 0; attempt < 8; attempt += 1) {
-    const response = await fetch(`${BASE_URL}/GetEnergyLabelInArea?${query}`, {
-      headers: { Authorization: authorization, Accept: 'application/json' },
-      signal: AbortSignal.timeout(60_000),
-    });
-    if (response.status === 401) {
+    try {
+      const response = await fetch(`${BASE_URL}/GetEnergyLabelInArea?${query}`, {
+        headers: { Authorization: authorization, Accept: 'application/json' },
+        signal: AbortSignal.timeout(60_000),
+      });
+      if (response.status === 401) {
+        const wait = Math.min(60_000, 2_000 * 2 ** attempt);
+        console.warn(`  rate limited (401), waiting ${wait}ms...`);
+        await sleep(wait);
+        continue;
+      }
+      if (!response.ok) throw new Error(`EMOData returned HTTP ${response.status} on page ${pageNumber}.`);
+      const payload = await response.json();
+      if (payload.ResponseStatus?.Status !== 'RESULT_OK') {
+        throw new Error(`EMOData error: ${payload.ResponseStatus?.StatusMessage ?? 'unknown error'}`);
+      }
+      return payload.SearchResults ?? [];
+    } catch (err) {
+      const code = err?.cause?.code ?? err?.code ?? '';
+      const transient = ['ECONNRESET', 'ETIMEDOUT', 'ECONNREFUSED', 'UND_ERR_SOCKET', 'AbortError'].includes(code)
+        || /fetch failed|network|timeout/i.test(String(err?.message ?? err));
+      if (!transient || attempt === 7) throw err;
       const wait = Math.min(60_000, 2_000 * 2 ** attempt);
-      console.warn(`  rate limited (401), waiting ${wait}ms...`);
+      console.warn(`  network error (${code || err.message}), retry ${attempt + 1}/8 in ${wait}ms...`);
       await sleep(wait);
-      continue;
     }
-    if (!response.ok) throw new Error(`EMOData returned HTTP ${response.status} on page ${pageNumber}.`);
-    const payload = await response.json();
-    if (payload.ResponseStatus?.Status !== 'RESULT_OK') {
-      throw new Error(`EMOData error: ${payload.ResponseStatus?.StatusMessage ?? 'unknown error'}`);
-    }
-    return payload.SearchResults ?? [];
   }
-  throw new Error('EMOData rate limit persisted after retries.');
+  throw new Error('EMOData request failed after retries.');
+}
+
+function partialCheckpointPath(index) {
+  return path.join(CHECKPOINT_DIR, `tile-${String(index + 1).padStart(3, '0')}.partial.json`);
+}
+
+function writeTileCheckpoint(file, payload) {
+  fs.writeFileSync(file, `${JSON.stringify(payload)}\n`);
 }
 
 async function loadRows() {
@@ -151,20 +177,75 @@ async function loadRows() {
   const tiles = tileBbox(BBOX);
   const area = (BBOX[2] - BBOX[0]) * (BBOX[3] - BBOX[1]);
   console.log(`BBox area ${area.toFixed(4)} deg² → ${tiles.length} tile(s) (max ${MAX_AREA} deg² each)`);
+  if (CHECKPOINT_DIR) {
+    fs.mkdirSync(CHECKPOINT_DIR, { recursive: true });
+    console.log(`Checkpoints: ${CHECKPOINT_DIR} (resume skips existing tile-*.json)`);
+  }
 
   const byId = new Map();
   for (let t = 0; t < tiles.length; t += 1) {
     const tile = tiles[t];
     const [south, west, north, east] = tile;
-    console.log(`Tile ${t + 1}/${tiles.length}: ${south.toFixed(4)},${west.toFixed(4)} → ${north.toFixed(4)},${east.toFixed(4)}`);
-    for (let pageNumber = 1; pageNumber <= MAX_PAGES_PER_TILE; pageNumber += 1) {
-      const page = await fetchPage(authorization, tile, pageNumber);
-      for (const row of page) {
+    const checkpoint = CHECKPOINT_DIR ? tileCheckpointPath(t) : null;
+
+    if (checkpoint && fs.existsSync(checkpoint)) {
+      const saved = JSON.parse(fs.readFileSync(checkpoint, 'utf8'));
+      const rows = Array.isArray(saved) ? saved : (saved.SearchResults ?? saved.rows ?? []);
+      for (const row of rows) {
         if (row?.EntityIdentifier != null) byId.set(String(row.EntityIdentifier), row);
       }
+      console.log(`Tile ${t + 1}/${tiles.length}: SKIP (checkpoint, ${rows.length} rows) → unique ${byId.size}`);
+      continue;
+    }
+
+    console.log(`Tile ${t + 1}/${tiles.length}: ${south.toFixed(4)},${west.toFixed(4)} → ${north.toFixed(4)},${east.toFixed(4)}`);
+    const partial = CHECKPOINT_DIR ? partialCheckpointPath(t) : null;
+    let tileRows = [];
+    let startPage = 1;
+
+    if (partial && fs.existsSync(partial)) {
+      const saved = JSON.parse(fs.readFileSync(partial, 'utf8'));
+      tileRows = saved.SearchResults ?? [];
+      startPage = Number(saved.nextPage) || (Math.floor(tileRows.length / PAGE_SIZE) + 1);
+      for (const row of tileRows) {
+        if (row?.EntityIdentifier != null) byId.set(String(row.EntityIdentifier), row);
+      }
+      console.log(`  RESUME from page ${startPage} (${tileRows.length} rows already saved)`);
+    }
+
+    for (let pageNumber = startPage; pageNumber <= MAX_PAGES_PER_TILE; pageNumber += 1) {
+      const page = await fetchPage(authorization, tile, pageNumber);
+      for (const row of page) {
+        if (row?.EntityIdentifier != null) {
+          byId.set(String(row.EntityIdentifier), row);
+          tileRows.push(row);
+        }
+      }
       console.log(`  page ${pageNumber}: +${page.length} (unique total ${byId.size})`);
+      if (partial) {
+        writeTileCheckpoint(partial, {
+          tile: t + 1,
+          bbox: tile,
+          nextPage: pageNumber + 1,
+          count: tileRows.length,
+          SearchResults: tileRows,
+        });
+      }
       if (page.length < PAGE_SIZE) break;
       await sleep(REQUEST_PAUSE_MS);
+    }
+
+    if (checkpoint) {
+      writeTileCheckpoint(checkpoint, {
+        tile: t + 1,
+        tilesTotal: tiles.length,
+        bbox: tile,
+        fetchedAt: new Date().toISOString(),
+        count: tileRows.length,
+        SearchResults: tileRows,
+      });
+      if (partial && fs.existsSync(partial)) fs.unlinkSync(partial);
+      console.log(`  saved ${tileRows.length} rows → ${checkpoint}`);
     }
     await sleep(REQUEST_PAUSE_MS);
   }
@@ -177,6 +258,22 @@ const buildings = rows
   .map(mapRow);
 calibrateBase('dk', buildings);
 for (const building of buildings) building.comfort = computeComfort(building, 'dk');
+
 fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
-fs.writeFileSync(OUTPUT_FILE, `${JSON.stringify(buildings)}\n`);
+// Stream the JSON array — JSON.stringify on ~1M+ buildings exceeds V8 string limits.
+{
+  const fd = fs.openSync(OUTPUT_FILE, 'w');
+  fs.writeSync(fd, '[');
+  for (let i = 0; i < buildings.length; i += 1) {
+    if (i > 0) fs.writeSync(fd, ',');
+    fs.writeSync(fd, JSON.stringify(buildings[i]));
+    if (i > 0 && i % 25000 === 0) console.log(`  writing… ${i}/${buildings.length}`);
+  }
+  fs.writeSync(fd, ']\n');
+  fs.closeSync(fd);
+}
 console.log(`WRITTEN ${buildings.length} Danish buildings to ${OUTPUT_FILE}`);
+if (CHECKPOINT_DIR) {
+  console.log(`Tile checkpoints remain in ${CHECKPOINT_DIR} (tile-*.json).`);
+  console.log('For a local map: node scripts/build-denmark-viewer.mjs && npx --yes serve "../Denmark" -p 4177');
+}

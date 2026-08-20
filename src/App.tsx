@@ -1,6 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { Building } from './types';
-import { getCached, loadRegion, statsOf } from './data';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Building, EnergyLabel } from './types';
+import { getCached, loadRegion, searchIn, statsOf } from './data';
+import {
+  dkNationalAvailable,
+  loadDkManifest,
+  loadDkViewport,
+  searchDkCached,
+  MIN_ZOOM_LOAD,
+  type DkManifest,
+} from './data/denmarkNational';
 import {
   DEFAULT_REGION_ID,
   REGIONS,
@@ -10,18 +18,17 @@ import {
   type RegionId,
 } from './regions';
 import { stringsFor } from './regions/i18n';
-import { setFormatConfig } from './utils/format';
+import { setFormatConfig, formatNumber } from './utils/format';
 import MapView, { type FocusRequest, type MapColorMode } from './components/MapView';
 import SearchBar from './components/SearchBar';
 import BuildingPanel from './components/BuildingPanel';
-import { formatNumber } from './utils/format';
 
 const logoUrl = `${import.meta.env.BASE_URL}brand/logo-terracotta.png`;
 
 /**
- * Coquille applicative : en-tete avec selecteur de pays, carte plein ecran,
- * panneau de diagnostic et pied de page statistiques. La region active
- * pilote les donnees, la langue, la devise et la reglementation affichees.
+ * App shell: country selector, fullscreen map, diagnosis panel, stats.
+ * Denmark uses the local national EMOData tile download when present
+ * (viewport loading + full Renovativ BuildingPanel); otherwise dk.json.
  */
 export default function App() {
   const [regionId, setRegionId] = useState<RegionId>(DEFAULT_REGION_ID);
@@ -33,42 +40,120 @@ export default function App() {
   const [selected, setSelected] = useState<Building | null>(null);
   const [colorMode, setColorMode] = useState<MapColorMode>('dpe');
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
+  const [dkReady, setDkReady] = useState(false);
+  const [dkNational, setDkNational] = useState(false);
+  const [dkManifest, setDkManifest] = useState<DkManifest | null>(null);
+  const [viewportHint, setViewportHint] = useState<string | null>(null);
+  const viewportToken = useRef(0);
 
-  // Locale, devise, langue des formats et <html lang> suivent la region active.
   useEffect(() => {
     setFormatConfig(region.locale, region.currencySymbol, region.language);
     document.documentElement.lang = region.language === 'fr' ? 'fr' : 'en';
   }, [region]);
 
-  // Chargement a la demande du JSON de la region (cache memoire ensuite).
   useEffect(() => {
     let cancelled = false;
+    (async () => {
+      const ok = await dkNationalAvailable();
+      if (cancelled) return;
+      setDkNational(ok);
+      if (ok) setDkManifest(await loadDkManifest());
+      setDkReady(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    if (regionId === 'dk') {
+      if (!dkReady) {
+        setLoading(true);
+        return;
+      }
+      if (dkNational) {
+        setBuildings([]);
+        setLoading(false);
+        setViewportHint(
+          `Zoom in (level ${MIN_ZOOM_LOAD}+) to load buildings from your national download`,
+        );
+        return;
+      }
+    }
+
     const cached = getCached(regionId);
     if (cached) {
       setBuildings(cached);
       setLoading(false);
+      setViewportHint(null);
       return;
     }
+
     setLoading(true);
     loadRegion(regionId)
       .then((data) => {
         if (cancelled) return;
         setBuildings(data);
         setLoading(false);
+        setViewportHint(null);
       })
       .catch(() => {
         if (!cancelled) setLoading(false);
       });
+
     return () => {
       cancelled = true;
     };
-  }, [regionId]);
+  }, [regionId, dkReady, dkNational]);
 
-  const stats = useMemo(() => statsOf(buildings), [buildings]);
+  const onViewportChange = useCallback(
+    (bounds: { south: number; west: number; north: number; east: number }, zoom: number) => {
+      if (regionId !== 'dk' || !dkNational) return;
+      const token = ++viewportToken.current;
+      setLoading(true);
+      window.setTimeout(() => {
+        loadDkViewport(bounds, zoom)
+          .then(({ buildings: next, totalNational, truncated }) => {
+            if (token !== viewportToken.current) return;
+            setBuildings(next);
+            setLoading(false);
+            if (zoom < MIN_ZOOM_LOAD) {
+              setViewportHint(
+                `${totalNational.toLocaleString('en-DK')} buildings nationwide — zoom in (level ${MIN_ZOOM_LOAD}+)`,
+              );
+            } else if (truncated) {
+              setViewportHint(`Dense area — showing ${next.length.toLocaleString('en-DK')} markers`);
+            } else if (next.length === 0) {
+              setViewportHint('No buildings in this view — try another area');
+            } else {
+              setViewportHint(null);
+            }
+          })
+          .catch(() => {
+            if (token === viewportToken.current) setLoading(false);
+          });
+      }, 120);
+    },
+    [regionId, dkNational],
+  );
+
+  const stats = useMemo(() => {
+    if (regionId === 'dk' && dkManifest) {
+      return {
+        total: dkManifest.total,
+        perLabel: dkManifest.perLabel as Record<EnergyLabel, number>,
+        perCity: statsOf(buildings).perCity,
+      };
+    }
+    return statsOf(buildings);
+  }, [buildings, regionId, dkManifest]);
 
   const handleRegionChange = useCallback((id: RegionId) => {
     setRegionId(id);
     setSelected(null);
+    setViewportHint(null);
   }, []);
 
   const handleSelect = useCallback((building: Building) => {
@@ -83,6 +168,17 @@ export default function App() {
       seq: (prev?.seq ?? 0) + 1,
     }));
   }, []);
+
+  const searchBuildings = useCallback(
+    (query: string) => {
+      if (regionId === 'dk' && dkNational) {
+        const cached = searchDkCached(query, 20);
+        if (cached.length > 0) return cached;
+      }
+      return searchIn(buildings, query);
+    },
+    [regionId, dkNational, buildings],
+  );
 
   const fgCount = stats.perLabel.F + stats.perLabel.G;
   const fgPct = stats.total > 0 ? Math.round((fgCount / stats.total) * 100) : 0;
@@ -115,6 +211,7 @@ export default function App() {
         <SearchBar
           key={regionId}
           buildings={buildings}
+          searchFn={searchBuildings}
           placeholder={t.search.placeholder}
           ariaLabel={t.search.ariaLabel}
           onPick={handleSearchPick}
@@ -130,12 +227,19 @@ export default function App() {
           selectedId={selected?.id ?? null}
           onSelect={handleSelect}
           focusRequest={focusRequest}
+          onViewportChange={regionId === 'dk' && dkNational ? onViewportChange : undefined}
         />
 
         {loading && (
           <div className="map-loading" role="status">
             <span className="map-loading__spinner" aria-hidden="true" />
             {t.header.loading}
+          </div>
+        )}
+
+        {viewportHint && !loading && (
+          <div className="map-loading" role="status" style={{ opacity: 0.92 }}>
+            {viewportHint}
           </div>
         )}
 

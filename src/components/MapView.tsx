@@ -22,6 +22,13 @@ interface MapViewProps {
   selectedId: string | null;
   onSelect: (building: Building) => void;
   focusRequest: FocusRequest | null;
+  /** Fired on move/zoom end so national DK can load viewport tiles. */
+  onViewportChange?: (bounds: {
+    south: number;
+    west: number;
+    north: number;
+    east: number;
+  }, zoom: number) => void;
 }
 
 const DPE_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'] as const;
@@ -53,6 +60,7 @@ export default function MapView({
   selectedId,
   onSelect,
   focusRequest,
+  onViewportChange,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -62,6 +70,8 @@ export default function MapView({
   selectedIdRef.current = selectedId;
   const colorModeRef = useRef<MapColorMode>(colorMode);
   colorModeRef.current = colorMode;
+  const onViewportChangeRef = useRef(onViewportChange);
+  onViewportChangeRef.current = onViewportChange;
   const [infoOpen, setInfoOpen] = useState(false);
 
   const t = stringsFor(region.language);
@@ -89,8 +99,23 @@ export default function MapView({
         marker.setStyle({ radius: id === selectedIdRef.current ? 8 : r });
       }
     };
+    const emitViewport = () => {
+      const b = map.getBounds();
+      onViewportChangeRef.current?.(
+        {
+          south: b.getSouth(),
+          west: b.getWest(),
+          north: b.getNorth(),
+          east: b.getEast(),
+        },
+        map.getZoom(),
+      );
+    };
     map.on('zoomend', applyRadii);
+    map.on('moveend', emitViewport);
     mapRef.current = map;
+    // Initial viewport for national loaders.
+    queueMicrotask(emitViewport);
     return () => {
       map.remove();
       mapRef.current = null;
