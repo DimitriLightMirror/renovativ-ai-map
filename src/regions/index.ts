@@ -30,7 +30,7 @@ import { GESTURES_RO } from '../content/gestures-ro';
 import { HEATWAVE_RECS_RO } from '../content/heatwave-ro';
 
 export type RegionId = 'fr' | 'uk' | 'us' | 'nl' | 'dk' | 'ro';
-export type RegionLanguage = 'fr' | 'en';
+export type RegionLanguage = 'fr' | 'en' | 'ro';
 
 export interface RegionContent {
   regulation: RegulationItem[];
@@ -41,6 +41,7 @@ export interface RegionContent {
 export interface LocalizedName {
   fr: string;
   en: string;
+  ro: string;
 }
 
 export interface RegionConfig {
@@ -72,6 +73,20 @@ export interface RegionConfig {
   sourceName: string;
   /** Note d'honnetete sur les champs modelises, dans la langue de la region. */
   disclaimer: string;
+  /**
+   * Fond de carte. Defaut : OSM carto. Pour les regions dont les batiments
+   * viennent de footprints detectees sur imagerie satellite (MSBF), le fond
+   * OSM dessine ses propres batiments decales : utiliser l'imagerie a la
+   * place pour que chaque point tombe sur le toit detecte.
+   */
+  basemap?: {
+    url: string;
+    attribution: string;
+    maxZoom: number;
+    /** Overlay de toponymes au-dessus de l'imagerie (optionnel). */
+    labelsUrl?: string;
+    labelsAttribution?: string;
+  };
   content: RegionContent;
 }
 
@@ -83,8 +98,9 @@ export const REGIONS: RegionConfig[] = [
     name: {
       fr: 'France · Alpes-Maritimes (06)',
       en: 'France · Alpes-Maritimes (06)',
+      ro: 'Franța · Alpes-Maritimes (06)',
     },
-    shortName: { fr: 'France', en: 'France' },
+    shortName: { fr: 'France', en: 'France', ro: 'Franța' },
     language: 'fr',
     locale: 'fr-FR',
     mapCenter: [43.85, 7.05],
@@ -109,8 +125,9 @@ export const REGIONS: RegionConfig[] = [
     name: {
       fr: 'Royaume-Uni · Londres',
       en: 'United Kingdom · London',
+      ro: 'Regatul Unit · Londra',
     },
-    shortName: { fr: 'Royaume-Uni', en: 'United Kingdom' },
+    shortName: { fr: 'Royaume-Uni', en: 'United Kingdom', ro: 'Regatul Unit' },
     language: 'en',
     locale: 'en-GB',
     mapCenter: [51.5, -0.12],
@@ -135,8 +152,9 @@ export const REGIONS: RegionConfig[] = [
     name: {
       fr: 'États-Unis · New York',
       en: 'United States · New York',
+      ro: 'Statele Unite · New York',
     },
-    shortName: { fr: 'États-Unis', en: 'United States' },
+    shortName: { fr: 'États-Unis', en: 'United States', ro: 'Statele Unite' },
     language: 'en',
     locale: 'en-US',
     mapCenter: [40.75, -73.98],
@@ -161,8 +179,9 @@ export const REGIONS: RegionConfig[] = [
     name: {
       fr: 'Pays-Bas · Randstad',
       en: 'Netherlands · Randstad',
+      ro: 'Țările de Jos · Randstad',
     },
-    shortName: { fr: 'Pays-Bas', en: 'Netherlands' },
+    shortName: { fr: 'Pays-Bas', en: 'Netherlands', ro: 'Țările de Jos' },
     language: 'en',
     locale: 'en-NL',
     mapCenter: [52.15, 4.65],
@@ -187,8 +206,9 @@ export const REGIONS: RegionConfig[] = [
     name: {
       fr: 'Danemark',
       en: 'Denmark',
+      ro: 'Danemarca',
     },
-    shortName: { fr: 'Danemark', en: 'Denmark' },
+    shortName: { fr: 'Danemark', en: 'Denmark', ro: 'Danemarca' },
     language: 'en',
     locale: 'da-DK',
     mapCenter: [56.2, 10.4],
@@ -213,9 +233,10 @@ export const REGIONS: RegionConfig[] = [
     name: {
       fr: 'Roumanie · Tulcea',
       en: 'Romania · Tulcea',
+      ro: 'România · Tulcea',
     },
-    shortName: { fr: 'Roumanie', en: 'Romania' },
-    language: 'en',
+    shortName: { fr: 'Roumanie', en: 'Romania', ro: 'România' },
+    language: 'ro',
     locale: 'ro-RO',
     mapCenter: [45.17, 28.79],
     mapZoom: 10,
@@ -230,7 +251,19 @@ export const REGIONS: RegionConfig[] = [
     dataUrl: `${base}data/ro.json`,
     sourceName: 'Microsoft Building Footprints + RPL2021',
     disclaimer:
-      'Real building geometries from Microsoft Global Building Footprints (ODbL). Energy labels, envelope, systems, floors and summer comfort are modelled from the 2021 Romanian census (RPL2021) county distributions for Tulcea. Romania has no public building-level EPC database.',
+      'Geometrii reale de clădiri din Microsoft Global Building Footprints (ODbL). Clasele energetice, anvelopa, sistemele, numărul de nivele și confortul de vară sunt modelate din distribuțiile județene ale recensământului RPL2021 pentru Tulcea. România nu are o bază de date publică cu certificate energetice la nivel de clădire.',
+    // Imagerie Esri (Maxar) : les points MSBF sont detectes sur ce type
+    // d'imagerie, donc chaque point tombe sur son toit. Le fond OSM carto
+    // dessine ses propres batiments decales de ~20 m dans cette zone.
+    basemap: {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      attribution:
+        'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+      maxZoom: 18,
+      labelsUrl:
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      labelsAttribution: 'Esri, DeLorme, HERE',
+    },
     content: {
       regulation: REGULATION_RO,
       gestures: GESTURES_RO,

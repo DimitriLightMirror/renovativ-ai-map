@@ -1,18 +1,18 @@
 import type { RenovationGesture } from '../types';
 
 /**
- * Romanian renovation gestures — English UI names, RON costs, refs into
+ * Romanian renovation gestures — Romanian UI names, RON costs, refs into
  * regulation-ro.ts. Costs are 2025/2026 Romanian market levels, researched
  * October 2026 session (sources per gesture in comments).
  */
 export const GESTURES_RO: RenovationGesture[] = [
   {
     id: 'ro-izolatie-acoperis',
-    name: 'Attic and roof insulation',
+    name: 'Izolarea podului și a acoperișului',
     lot: 'toiture',
     mode: 'simple',
     description:
-      'Add or thicken attic or roof insulation (izolație pod cu vată minerală) to cut winter heat loss and protect top floors from the strong Dobrogea summer sun.',
+      'Adaugă sau îngroașă izolația podului sau a acoperișului (izolație pod cu vată minerală), ca să tai pierderile de căldură iarna și să protejezi etajele superioare de soarele puternic al verii dobrogene.',
     // Materials 30 cm mineral wool plus labor: vata minerala 13-40 lei/mp
     // per layer (ypc.ro, ghidamenajari.ro), labor 40-100 lei/mp
     // (https://prolist.ro/preturi-intalnite-pentru-izolatii-termice/).
@@ -27,11 +27,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-termosistem-eps',
-    name: 'External wall insulation (EPS termosistem)',
+    name: 'Izolare exterioară a pereților (termosistem EPS)',
     lot: 'murs',
     mode: 'simple',
     description:
-      'Insulate the facade with 10 to 15 cm EPS (termosistem cu polistiren), the standard Romanian retrofit, finished with base coat and decorative render.',
+      'Izolează fațada cu EPS de 10 până la 15 cm (termosistem cu polistiren), renovarea standard în România, finisată cu strat de bază și tencuială decorativă.',
     // Complete termosistem with EPS 10 cm: 150-220 lei/mp
     // (https://devizrapid.ro/blog/cat-costa-termosistem-casa-2026);
     // 220 RON/mp all-in incl. scaffold
@@ -48,11 +48,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-termopan',
-    name: 'Double or triple glazing replacement',
+    name: 'Înlocuirea ferestrelor cu geam dublu sau triplu',
     lot: 'baies',
     mode: 'simple',
     description:
-      'Replace old frames with PVC termopan windows, double Low-E or triple glazing (geam tripan) with argon, Uw around 1.0 W/m2K or better.',
+      'Înlocuiește tâmplăria veche cu ferestre termopan din PVC, cu geam dublu Low-E sau triplu (geam tripan) cu argon, Uw în jur de 1,0 W/m²K sau mai bun.',
     // PVC windows installed: double glazing 600-750 RON/mp, triple
     // 750-950 RON/mp (https://brig.ro/blog/termopan-dublu-sau-triplu-analiza-costuri-economii);
     // 75-190 EUR/mp depending on spec
@@ -67,11 +67,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-centrala-condensare',
-    name: 'Gas condensing boiler',
+    name: 'Centrală pe gaz în condensare',
     lot: 'chauffage',
     mode: 'simple',
     description:
-      'Replace an old gas boiler with a condensing unit (centrală termică în condensare), sized to the home and installed by an ISCIR-authorized fitter.',
+      'Înlocuiește o centrală pe gaz veche cu una în condensare (centrală termică în condensare), dimensionată pentru locuință și montată de un instalator autorizat ISCIR.',
     // Boiler 4,000-8,000 lei plus 1,000-3,000 lei install, total
     // 5,000-11,000 lei incl. VAT
     // (https://www.greenlead.ro/blog/pompa-de-caldura-vs-centrala-pe-gaz-comparatie-completa-costuri-2026);
@@ -87,11 +87,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-pompa-caldura',
-    name: 'Air-to-water heat pump',
+    name: 'Pompă de căldură aer-apă',
     lot: 'chauffage',
     mode: 'simple',
     description:
-      'Replace a gas boiler with an air-to-water heat pump (pompă de căldură aer-apă), most effective after the envelope is insulated. Full installed package in RON.',
+      'Înlocuiește o centrală pe gaz cu o pompă de căldură aer-apă, cel mai eficient după izolarea anvelopei. Pachet complet montat, în lei.',
     // Unit 25,000-50,000 lei incl. VAT plus install 3,000-7,000 lei
     // (https://www.greenlead.ro/blog/pompa-de-caldura-vs-centrala-pe-gaz-comparatie-completa-costuri-2026);
     // complete systems 22,000-33,000 lei (https://homefort.ro/cat-costa-o-pompa-de-caldura/)
@@ -108,11 +108,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-centrala-peleti',
-    name: 'Wood pellet boiler',
+    name: 'Centrală pe peleți',
     lot: 'chauffage',
     mode: 'simple',
     description:
-      'Replace an old wood stove or boiler with an automatic pellet boiler (centrală pe peleți), a common upgrade in rural Tulcea where firewood is the traditional fuel.',
+      'Înlocuiește o sobă sau o centrală pe lemne veche cu o centrală automată pe peleți, o îmbunătățire obișnuită în zona rurală din Tulcea, unde lemnul de foc este combustibilul tradițional.',
     // Pellet boiler about 26,000 lei installed
     // (https://www.cazanecentrale.ro/pompa-de-caldura-functionare-eficienta/);
     // pellets 1,400-1,600 lei/t (https://pifcentrale.ro/blog/pret-peleti-2026).
@@ -126,11 +126,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-fotovoltaice',
-    name: 'Rooftop solar PV',
+    name: 'Panouri fotovoltaice pe acoperiș',
     lot: 'solaire',
     mode: 'simple',
     description:
-      'Install photovoltaic panels on an unshaded roof and register as a prosumer. Tulcea county has some of the best solar yield in Romania, with 2,250 sunshine hours per year.',
+      'Montează panouri fotovoltaice pe un acoperiș fără umbre și înregistrează-te ca prosumator. Județul Tulcea are unul dintre cele mai bune potențiale solare din România, cu 2.250 de ore de soare pe an.',
     // Installed systems 3,500-5,000 RON/kW; 5 kW system 22,500-25,000 RON
     // (https://brig.ro/cat-costa/instalare-panouri-fotovoltaice);
     // 5 kWp turnkey 25,000-35,000 lei
@@ -146,11 +146,11 @@ export const GESTURES_RO: RenovationGesture[] = [
   },
   {
     id: 'ro-rulouri',
-    name: 'External solar shading (rulouri)',
+    name: 'Umbrire solară exterioară (rulouri)',
     lot: 'protections_solaires',
     mode: 'detail',
     description:
-      'Fit external aluminium roller shutters (rulouri exterioare) on sun-exposed windows to block heat before it reaches the glass during Dobrogea heatwaves.',
+      'Montează rulouri exterioare din aluminiu pe ferestrele expuse la soare, ca să blocheze căldura înainte să ajungă la geam în timpul caniculelor dobrogene.',
     // Aluminium rulouri about 620 RON/mp incl. VAT (https://www.sunna.ro,
     // rulouri exterioare price list); 250-300 EUR/mp premium
     // (https://www.daibau.ro/preturi/rulouri_exterioare); typical window

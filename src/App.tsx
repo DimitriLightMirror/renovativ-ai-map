@@ -48,7 +48,7 @@ export default function App() {
 
   useEffect(() => {
     setFormatConfig(region.locale, region.currencySymbol, region.language);
-    document.documentElement.lang = region.language === 'fr' ? 'fr' : 'en';
+    document.documentElement.lang = region.language;
   }, [region]);
 
   useEffect(() => {

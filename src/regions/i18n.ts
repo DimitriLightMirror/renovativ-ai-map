@@ -376,13 +376,139 @@ const en: ChromeStrings = {
   },
 };
 
+const ro: ChromeStrings = {
+  header: {
+    regionSelectorLabel: 'Alege o țară',
+    loading: 'Se încarcă datele…',
+  },
+  search: {
+    placeholder: 'Caută o adresă sau un oraș…',
+    ariaLabel: 'Caută o adresă',
+  },
+  stats: {
+    ariaLabel: 'Statistici despre parcul de clădiri',
+    buildingsMapped: 'clădiri cartografiate',
+    cities: 'localități',
+    ratedForG: 'în clasele F sau G',
+  },
+  map: {
+    ariaLabel: 'Harta parcului de clădiri',
+    colorCertificate: 'Certificat',
+    colorComfort: 'Confort de vară',
+    legendAriaLabel: 'Legenda hărții',
+    colorToggleAriaLabel: 'Colorarea hărții',
+    comfortLegend: [
+      { color: '#2E9E5B', label: 'Confortabil' },
+      { color: '#E3C41C', label: 'Disconfort moderat' },
+      { color: '#E8842C', label: 'Disconfort puternic' },
+      { color: '#D0342C', label: 'Disconfort sever' },
+    ],
+    horizonNote: 'Orizont 2050',
+    moreInfoShow: 'Află mai multe',
+    moreInfoHide: 'Ascunde explicația',
+    infoCertificate:
+      '{certificate} clasează fiecare clădire de la A la G după consumul de energie și emisiile de CO2. Clasa reținută este, de regulă, cea mai slabă dintre cei doi indicatori. Clasele F și G semnalează clădirile cele mai puțin performante, prioritare pentru renovare.',
+    infoComfort:
+      'Confortul de vară se măsoară în grade-ore de disconfort: totalul depășirilor de temperatură interioară pe sezonul cald, fără aer condiționat. Proiecția de aici ține cont de încălzirea așteptată în 2050 și de insula de căldură urbană.',
+    osmAttribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contribuitori',
+  },
+  panel: {
+    ariaLabel: 'Diagnosticul clădirii',
+    closeAriaLabel: 'Închide panoul',
+    tabsAriaLabel: 'Filele diagnosticului',
+    tabCharacteristics: 'Caracteristici',
+    tabRenovation: 'Renovare',
+    tabHeatwave: 'Caniculă',
+  },
+  characteristics: {
+    general: 'General',
+    envelope: 'Anvelopă',
+    systems: 'Sisteme',
+    sourcePrefix: 'Sursă: ',
+    address: 'Adresă',
+    nationalId: 'Identificator național',
+    registryId: 'Identificator de registru',
+    usage: 'Utilizare',
+    constructionYear: 'Anul construcției',
+    floorArea: 'Suprafață utilă',
+    floors: 'Niveluri',
+    height: 'Înălțime',
+    housingUnits: 'Locuințe',
+    notApplicable: 'N/A',
+    walls: 'Pereți',
+    insulationWord: 'izolație',
+    roof: 'Acoperiș',
+    groundFloor: 'Pardoseală',
+    glazing: 'Ferestre și vitraje',
+    glazingRatioSuffix: '% suprafață vitrată',
+    solarProtection: 'Protecții solare',
+    present: 'Prezente',
+    absent: 'Absente',
+    inertia: 'Inerție termică',
+    mainHeating: 'Încălzire principală',
+    secondaryHeating: 'Încălzire suplimentară',
+    dhw: 'Apă caldă menajeră',
+    cooling: 'Răcire',
+    none: 'Fără',
+    ventilation: 'Ventilație',
+    pv: 'Fotovoltaice',
+  },
+  certificate: {
+    labelsTitle: 'Clase energetice',
+    energy: 'Energie',
+    climate: 'Climat (GES)',
+    primaryEnergySuffix: 'energie primară',
+    gesSuffix: 'gaze cu efect de seră',
+    gaugeAriaLabel: 'Clasa energetică',
+    note:
+      'Consumul de energie primară raportat la suprafața utilă. Clasa finală este cea mai slabă dintre cele două clase.',
+    annualTitle: 'Cifre anuale',
+    annualConsumption: 'Consum anual',
+    annualEmissions: 'Emisii anuale',
+    annualCost: 'Cost energetic anual',
+    annualCostPerM2: 'Cost anual pe m²',
+    regulationTitle: 'Reglementări aplicabile',
+  },
+  renovation: {
+    objectiveTitle: 'Obiectiv de renovare',
+    objectiveAriaLabel: 'Obiectiv de renovare',
+    objectives: { comfort: 'Confort de vară', energy: 'Energie', carbon: 'Carbon', cost: 'Cost' },
+    chapeletTitle: 'Clasamentul lucrărilor',
+    chapeletAriaLabel: 'Clasamentul lucrărilor de renovare',
+    chapeletNote:
+      'Cele 10 lucrări cele mai potrivite pentru acest obiectiv, notate din 100. Treci cu mouse-ul peste o bară pentru detalii și amortizare.',
+    noGestures: 'Nicio lucrare aplicabilă acestei clădiri pentru acest obiectiv.',
+    scenarioTitle: 'Pachet recomandat',
+    totalCost: 'Cost total estimat',
+    annualSaving: 'Economie anuală',
+    payback: 'Amortizare',
+    certificateLabel: 'Clasa energetică',
+    summerDiscomfort: 'Disconfort de vară 2050',
+    noScenario: 'Niciun pachet disponibil pentru acest obiectiv.',
+    regulationTitle: 'Reglementări și finanțări',
+  },
+  heatwave: {
+    comfortTitle: 'Confortul de vară pe trei orizonturi',
+    comfortNote:
+      'Grade-ore de disconfort pe vară, fără aer condiționat. Proiecțiile 2050 și 2100 țin cont de încălzire și de insula de căldură urbană.',
+    coolingNotePrefix: 'Această clădire are deja răcire: ',
+    coolingNoteSuffix:
+      '. Măsurile pasive rămân prioritare pentru a limita consumul.',
+    prepTitle: 'Pregătire pentru caniculă',
+    indicativeCost: 'Cost orientativ: ',
+    wellPrepared: 'Această clădire este deja bine pregătită pentru perioadele călduroase.',
+    regulationTitle: 'Reglementări aplicabile',
+    priorities: { essentiel: 'Esențial', recommande: 'Recomandat', optionnel: 'Opțional' },
+  },
+};
+
 // Les regions uk, us, nl et dk utilisent toutes le chrome anglais : le
 // dictionnaire est indexe par langue (RegionLanguage), pas par region.
 // Le nom de region, la devise (kr., locale da-DK) et le disclaimer danois
 // vivent dans la config dk de regions/index.ts ; les contenus metier dans
-// src/content/*-dk.ts. Aucune entree dk n'est donc requise ici (meme
-// precedent que nl, dont le commit n'a ajoute aucune entree au dictionnaire).
-const DICTS: Record<RegionLanguage, ChromeStrings> = { fr, en };
+// src/content/*-dk.ts. La region ro a son propre dictionnaire roumain.
+const DICTS: Record<RegionLanguage, ChromeStrings> = { fr, en, ro };
 
 export function stringsFor(language: RegionLanguage): ChromeStrings {
   return DICTS[language];
@@ -396,7 +522,7 @@ export function stringsFor(language: RegionLanguage): ChromeStrings {
 /** Note affichee sous le cout d'un geste PAC : puissance dimensionnee sur le batiment. */
 export function heatPumpSizingNote(language: RegionLanguage, capacityKW: number): string {
   const kw = Math.round(capacityKW);
-  return language === 'fr'
-    ? `PAC dimensionnée sur ~${kw} kW pour ce bâtiment`
-    : `Heat pump sized at ~${kw} kW for this building`;
+  if (language === 'fr') return `PAC dimensionnée sur ~${kw} kW pour ce bâtiment`;
+  if (language === 'ro') return `Pompă de căldură dimensionată la ~${kw} kW pentru această clădire`;
+  return `Heat pump sized at ~${kw} kW for this building`;
 }

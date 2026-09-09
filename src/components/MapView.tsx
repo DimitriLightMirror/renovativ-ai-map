@@ -76,6 +76,35 @@ export default function MapView({
 
   const t = stringsFor(region.language);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
+  const labelsLayerRef = useRef<L.TileLayer | null>(null);
+
+  // Fond de carte de la region (OSM par defaut, imagerie si region.basemap).
+  const basemapFor = (r: typeof region) =>
+    r.basemap ?? {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: t.map.osmAttribution,
+      maxZoom: 19,
+    };
+  const applyBasemap = (map: L.Map) => {
+    if (tileLayerRef.current) map.removeLayer(tileLayerRef.current);
+    if (labelsLayerRef.current) {
+      map.removeLayer(labelsLayerRef.current);
+      labelsLayerRef.current = null;
+    }
+    const bm = basemapFor(region);
+    tileLayerRef.current = L.tileLayer(bm.url, {
+      maxZoom: bm.maxZoom,
+      maxNativeZoom: bm.maxZoom,
+      attribution: bm.attribution,
+    }).addTo(map);
+    if (bm.labelsUrl) {
+      labelsLayerRef.current = L.tileLayer(bm.labelsUrl, {
+        maxZoom: bm.maxZoom,
+        maxNativeZoom: bm.maxZoom,
+        attribution: bm.labelsAttribution ?? '',
+      }).addTo(map);
+    }
+  };
 
   // Creation de la carte, une seule fois.
   useEffect(() => {
@@ -88,10 +117,7 @@ export default function MapView({
       preferCanvas: true,
       renderer: L.canvas({ padding: 0.5 }),
     });
-    tileLayerRef.current = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: t.map.osmAttribution,
-    }).addTo(map);
+    applyBasemap(map);
     // Scale marker radius with zoom level (keep the selection ring visible).
     const applyRadii = () => {
       const r = radiusForZoom(map.getZoom());
@@ -125,19 +151,13 @@ export default function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Vol vers le centre de la region quand elle change + attribution OSM localisee.
+  // Vol vers le centre de la region quand elle change + fond de carte adapte.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
     map.flyTo(region.mapCenter, region.mapZoom, { duration: 1.2 });
-    const prev = tileLayerRef.current;
-    if (prev) {
-      map.removeLayer(prev);
-      tileLayerRef.current = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: t.map.osmAttribution,
-      }).addTo(map);
-    }
+    applyBasemap(map);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [region, t.map.osmAttribution]);
 
   // Synchronisation des marqueurs avec les batiments de la region active :
@@ -167,7 +187,11 @@ export default function MapView({
         fillColor: markerColor(b, colorModeRef.current),
       });
       marker.on('click', () => onSelect(b));
-      marker.bindTooltip(`${b.address}, ${b.city}`, { direction: 'top', sticky: true });
+      // Certaines regions n'ont pas d'adresse reelle (ro) : ne pas afficher ", Ville".
+      marker.bindTooltip(b.address ? `${b.address}, ${b.city}` : b.city, {
+        direction: 'top',
+        sticky: true,
+      });
       marker.addTo(map);
       markers.set(b.id, marker);
     }

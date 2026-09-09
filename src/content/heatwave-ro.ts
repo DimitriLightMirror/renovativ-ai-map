@@ -14,9 +14,9 @@ import type { HeatwaveRecommendation } from '../types';
 export const HEATWAVE_RECS_RO: HeatwaveRecommendation[] = [
   {
     id: 'ro-external-shading',
-    title: 'Install external window shading',
+    title: 'Montează umbrire exterioară pentru ferestre',
     description:
-      'External aluminium rulouri or shutters stop solar heat before it reaches the glass. This is the most effective passive measure against the strong Delta and coastal sun.',
+      'Rulourile sau obloanele exterioare din aluminiu opresc căldura solară înainte să ajungă la geam. Este cea mai eficientă măsură pasivă împotriva soarelui puternic din Deltă și de pe litoral.',
     trigger: 'envelope.solarProtection=false',
     priority: 'essentiel',
     regulationRefs: ['canicula_anm', 'epbd_2024'],
@@ -24,9 +24,9 @@ export const HEATWAVE_RECS_RO: HeatwaveRecommendation[] = [
   },
   {
     id: 'ro-night-ventilation',
-    title: 'Use secure night ventilation',
+    title: 'Folosește ventilația nocturnă în siguranță',
     description:
-      'Purge stored heat at night once outside air is cooler, then close windows and shading during the day. During tropical nights in the Delta the benefit is smaller, so combine with shading.',
+      'Elimină noaptea căldura acumulată, când aerul exterior e mai răcoros, apoi închide ferestrele și umbrirea în timpul zilei. În nopțile tropicale din Deltă beneficiul e mai mic, deci combină cu umbrirea.',
     trigger: 'systems.cooling=null',
     priority: 'essentiel',
     regulationRefs: ['canicula_anm'],
@@ -34,9 +34,9 @@ export const HEATWAVE_RECS_RO: HeatwaveRecommendation[] = [
   },
   {
     id: 'ro-roof-summer',
-    title: 'Insulate and lighten the roof',
+    title: 'Izolează acoperișul și deschide-l la culoare',
     description:
-      'Roof insulation and a light roof finish protect top floors from both winter losses and summer solar gain, which matters most for the many single-storey homes in Tulcea county.',
+      'Izolația acoperișului și un finisaj deschis la culoare protejează etajele superioare atât de pierderile de iarnă, cât și de căldura solară de vară, important mai ales pentru numeroasele case cu un singur nivel din județul Tulcea.',
     trigger: 'envelope.uRoof>0.25',
     priority: 'recommande',
     regulationRefs: ['mc001_2022', 'casa_eficienta'],
@@ -44,9 +44,9 @@ export const HEATWAVE_RECS_RO: HeatwaveRecommendation[] = [
   },
   {
     id: 'ro-ceiling-fans',
-    title: 'Fit efficient ceiling fans',
+    title: 'Montează ventilatoare de tavan eficiente',
     description:
-      'Ceiling fans improve perceived comfort with much less energy use than portable air conditioning, a practical option during weeks of 35 degrees C afternoons.',
+      'Ventilatoarele de tavan îmbunătățesc confortul resimțit cu un consum mult mai mic decât aerul condiționat portabil, o opțiune practică în săptămânile cu după-amiezi de 35 de grade C.',
     trigger: 'systems.hasCeilingFans=false',
     priority: 'recommande',
     regulationRefs: ['canicula_anm'],

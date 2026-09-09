@@ -13,7 +13,7 @@ import type { Building, GestureLot } from '../types';
 import { evaluateApplicability } from '../engine';
 import type { RenovationGesture } from '../types';
 
-export type FormatLang = 'fr' | 'en';
+export type FormatLang = 'fr' | 'en' | 'ro';
 
 interface FormatConfig {
   locale: string;
@@ -40,7 +40,7 @@ export function formatNumber(n: number): string {
   return nf0.format(Math.round(n));
 }
 
-/** fr "12 400 €" / en-GB "£12,400" / en-US "$12,400" / da-DK "12.345 kr." */
+/** fr "12 400 €" / en-GB "£12,400" / en-US "$12,400" / da-DK "12.345 kr." / ro "12.345 lei" */
 export function formatCurrency(n: number): string {
   const num = formatNumber(n);
   const symbol = config.currencySymbol;
@@ -48,7 +48,8 @@ export function formatCurrency(n: number): string {
   if (config.locale.startsWith('da') || symbol === 'kr.' || symbol === 'kr') {
     return `${num} ${symbol.endsWith('.') ? symbol : `${symbol}.`}`;
   }
-  if (config.lang === 'fr') return `${num} ${symbol}`;
+  // Romanian: amount then lei, like French.
+  if (config.lang === 'fr' || config.lang === 'ro') return `${num} ${symbol}`;
   return `${symbol}${num}`;
 }
 
@@ -67,24 +68,24 @@ export function formatUValue(n: number): string {
   return `${nf2.format(n)} W/m²K`;
 }
 
-/** fr "218 kWhEP/m²/an" / en "218 kWh/m²/yr" */
+/** fr/ro "218 kWhEP/m²/an" / en "218 kWh/m²/yr" */
 export function formatEp(n: number): string {
-  return `${formatNumber(n)} ${config.lang === 'fr' ? 'kWhEP/m²/an' : 'kWh/m²/yr'}`;
+  return `${formatNumber(n)} ${config.lang === 'en' ? 'kWh/m²/yr' : 'kWhEP/m²/an'}`;
 }
 
-/** fr "34 kgCO2/m²/an" / en "34 kgCO2/m²/yr" */
+/** fr/ro "34 kgCO2/m²/an" / en "34 kgCO2/m²/yr" */
 export function formatGes(n: number): string {
-  return `${formatNumber(n)} ${config.lang === 'fr' ? 'kgCO2/m²/an' : 'kgCO2/m²/yr'}`;
+  return `${formatNumber(n)} ${config.lang === 'en' ? 'kgCO2/m²/yr' : 'kgCO2/m²/an'}`;
 }
 
-/** fr "377 794 kWhEP/an" / en "377,794 kWh/yr" */
+/** fr/ro "377 794 kWhEP/an" / en "377,794 kWh/yr" */
 export function formatAnnualKwh(n: number): string {
-  return `${formatNumber(n)} ${config.lang === 'fr' ? 'kWhEP/an' : 'kWh/yr'}`;
+  return `${formatNumber(n)} ${config.lang === 'en' ? 'kWh/yr' : 'kWhEP/an'}`;
 }
 
-/** fr "58,9 tCO2/an" / en "58.9 tCO2/yr" */
+/** fr/ro "58,9 tCO2/an" / en "58.9 tCO2/yr" */
 export function formatAnnualGes(n: number): string {
-  return `${nf1.format(n / 1000)} ${config.lang === 'fr' ? 'tCO2/an' : 'tCO2/yr'}`;
+  return `${nf1.format(n / 1000)} ${config.lang === 'en' ? 'tCO2/yr' : 'tCO2/an'}`;
 }
 
 /** "2 160 °C.h" */
@@ -98,21 +99,26 @@ export function formatPayback(years: number): string {
     if (years >= 99) return '> 99 ans';
     return `${nf1.format(years)} ans`;
   }
+  if (config.lang === 'ro') {
+    if (years >= 99) return '> 99 ani';
+    return `${nf1.format(years)} ani`;
+  }
   if (years >= 99) return '> 99 years';
   return `${nf1.format(years)} years`;
 }
 
-/** Age d'un systeme : "1 an" / "12 ans" / "1 year" / "12 years". */
+/** Age d'un systeme : "1 an" / "12 ans" / "1 year" / "12 years" / "1 an" / "12 ani". */
 export function formatAge(years: number): string {
   if (config.lang === 'fr') return `${years} an${years > 1 ? 's' : ''}`;
+  if (config.lang === 'ro') return `${years} ${years === 1 ? 'an' : 'ani'}`;
   return `${years} year${years > 1 ? 's' : ''}`;
 }
 
-/** Fourchette de couts indicative, ex. "800 € à 5 000 €" / "£800 to £5,000". */
+/** Fourchette de couts indicative, ex. "800 € à 5 000 €" / "£800 to £5,000" / "800 lei și 5.000 lei". */
 export function formatCostRange(range: [number, number]): string {
   const [min, max] = range;
-  const free = config.lang === 'fr' ? 'Gratuit' : 'Free';
-  const to = config.lang === 'fr' ? 'à' : 'to';
+  const free = config.lang === 'fr' ? 'Gratuit' : config.lang === 'ro' ? 'Gratuit' : 'Free';
+  const to = config.lang === 'fr' ? 'à' : config.lang === 'ro' ? 'și' : 'to';
   if (min === 0 && max === 0) return free;
   if (min === 0) return `0 ${to} ${formatCurrency(max)}`;
   return `${formatCurrency(min)} ${to} ${formatCurrency(max)}`;
@@ -318,28 +324,138 @@ const LOT_LABELS_EN: Record<GestureLot, string> = {
   usage: 'Usage',
 };
 
-function lookup(frTable: Record<string, string>, enTable: Record<string, string>, key: string): string {
-  const table = config.lang === 'fr' ? frTable : enTable;
-  return table[key] ?? key;
+// --- Tables roumaines (ro) -------------------------------------------------
+
+const USAGE_LABELS_RO: Record<string, string> = {
+  residential_collective: 'Bloc de locuințe',
+  residential_individual: 'Casă individuală',
+  tertiary_office: 'Birouri',
+  tertiary_school: 'Școală',
+  tertiary_commerce: 'Comerț',
+};
+
+const WALL_MATERIAL_LABELS_RO: Record<string, string> = {
+  beton: 'Beton',
+  parpaing: 'Bloc de beton',
+  brique: 'Cărămidă',
+  pierre: 'Piatră',
+  bois: 'Lemn',
+  'pisé': 'Pământ bătut',
+};
+
+const WALL_INSULATION_LABELS_RO: Record<string, string> = {
+  aucune: 'Fără',
+  iti: 'Din interior',
+  ite: 'Din exterior',
+  repartie: 'Repartizată',
+};
+
+const ROOF_TYPE_LABELS_RO: Record<string, string> = {
+  terrasse: 'Acoperiș terasă',
+  inclinee: 'Acoperiș în pantă',
+};
+
+const GLAZING_LABELS_RO: Record<string, string> = {
+  simple: 'Geam simplu',
+  double: 'Geam dublu',
+  double_renouvele: 'Geam dublu modernizat',
+  triple: 'Geam triplu',
+};
+
+const INERTIA_LABELS_RO: Record<string, string> = {
+  legere: 'Mică',
+  moyenne: 'Medie',
+  lourde: 'Mare',
+};
+
+const ENERGY_LABELS_RO: Record<string, string> = {
+  gaz_naturel: 'Gaz natural',
+  fioul: 'Motorină',
+  electricite: 'Electricitate',
+  reseau_chaleur: 'Termoficare',
+  bois: 'Lemn',
+  pac: 'Pompă de căldură',
+};
+
+const SYSTEM_KIND_LABELS_RO: Record<string, string> = {
+  chaudiere_gaz: 'Centrală pe gaz',
+  chaudiere_gaz_condensation: 'Centrală pe gaz în condensare',
+  chaudiere_fioul: 'Centrală pe motorină',
+  chaudiere_bois: 'Centrală pe lemne',
+  chaudiere: 'Centrală termică',
+  pac_air_eau: 'Pompă de căldură aer-apă',
+  pac_air_air: 'Pompă de căldură aer-aer',
+  radiateurs_electriques: 'Radiatoare electrice',
+  radiateurs_electriques_appoint: 'Radiatoare electrice de rezervă',
+  convecteurs_electriques: 'Convectoare electrice',
+  poele_bois: 'Sobă pe lemne',
+  reseau_chaleur_urbain: 'Termoficare urbană',
+  district_steam_coned: 'Abur urban (Con Edison)',
+  chauffe_eau_electrique: 'Boiler electric',
+  chauffe_eau_thermodynamique: 'Boiler termodinamic',
+  chauffe_bain_gaz: 'Boiler pe gaz',
+  production_ecs_fioul: 'Apă caldă pe motorină',
+  ecs_reseau_chaleur: 'Apă caldă din termoficare',
+  ballon_bois: 'Boiler pe lemne',
+};
+
+const COOLING_LABELS_RO: Record<string, string> = {
+  pac_air_air: 'Pompă de căldură aer-aer reversibilă',
+  climatisation_centralisee: 'Aer condiționat centralizat',
+};
+
+const VENTILATION_LABELS_RO: Record<string, string> = {
+  naturelle: 'Ventilație naturală',
+  vmc_simple_flux: 'Ventilație mecanică simplu flux',
+  vmc_hygro: 'Ventilație higroreglabilă',
+  vmc_double_flux: 'Ventilație dublu flux cu recuperare de căldură',
+};
+
+const LOT_LABELS_RO: Record<GestureLot, string> = {
+  murs: 'Pereți',
+  toiture: 'Acoperiș',
+  plancher: 'Pardoseală',
+  baies: 'Ferestre și vitraje',
+  protections_solaires: 'Protecții solare',
+  chauffage: 'Încălzire',
+  ecs: 'Apă caldă menajeră',
+  refroidissement: 'Răcire',
+  ventilation: 'Ventilație',
+  solaire: 'Solar',
+  usage: 'Utilizare',
+};
+
+type LabelTables = Record<FormatLang, Record<string, string>>;
+
+function lookup(tables: LabelTables, key: string): string {
+  return tables[config.lang][key] ?? key;
 }
 
-export const usageLabel = (v: string): string => lookup(USAGE_LABELS_FR, USAGE_LABELS_EN, v);
+export const usageLabel = (v: string): string =>
+  lookup({ fr: USAGE_LABELS_FR, en: USAGE_LABELS_EN, ro: USAGE_LABELS_RO }, v);
 export const wallMaterialLabel = (v: string): string =>
-  lookup(WALL_MATERIAL_LABELS_FR, WALL_MATERIAL_LABELS_EN, v);
+  lookup({ fr: WALL_MATERIAL_LABELS_FR, en: WALL_MATERIAL_LABELS_EN, ro: WALL_MATERIAL_LABELS_RO }, v);
 export const wallInsulationLabel = (v: string): string =>
-  lookup(WALL_INSULATION_LABELS_FR, WALL_INSULATION_LABELS_EN, v);
+  lookup(
+    { fr: WALL_INSULATION_LABELS_FR, en: WALL_INSULATION_LABELS_EN, ro: WALL_INSULATION_LABELS_RO },
+    v,
+  );
 export const roofTypeLabel = (v: string): string =>
-  lookup(ROOF_TYPE_LABELS_FR, ROOF_TYPE_LABELS_EN, v);
-export const glazingLabel = (v: string): string => lookup(GLAZING_LABELS_FR, GLAZING_LABELS_EN, v);
-export const inertiaLabel = (v: string): string => lookup(INERTIA_LABELS_FR, INERTIA_LABELS_EN, v);
-export const energyLabel = (v: string): string => lookup(ENERGY_LABELS_FR, ENERGY_LABELS_EN, v);
+  lookup({ fr: ROOF_TYPE_LABELS_FR, en: ROOF_TYPE_LABELS_EN, ro: ROOF_TYPE_LABELS_RO }, v);
+export const glazingLabel = (v: string): string =>
+  lookup({ fr: GLAZING_LABELS_FR, en: GLAZING_LABELS_EN, ro: GLAZING_LABELS_RO }, v);
+export const inertiaLabel = (v: string): string =>
+  lookup({ fr: INERTIA_LABELS_FR, en: INERTIA_LABELS_EN, ro: INERTIA_LABELS_RO }, v);
+export const energyLabel = (v: string): string =>
+  lookup({ fr: ENERGY_LABELS_FR, en: ENERGY_LABELS_EN, ro: ENERGY_LABELS_RO }, v);
 export const systemKindLabel = (v: string): string =>
-  lookup(SYSTEM_KIND_LABELS_FR, SYSTEM_KIND_LABELS_EN, v);
-export const coolingLabel = (v: string): string => lookup(COOLING_LABELS_FR, COOLING_LABELS_EN, v);
+  lookup({ fr: SYSTEM_KIND_LABELS_FR, en: SYSTEM_KIND_LABELS_EN, ro: SYSTEM_KIND_LABELS_RO }, v);
+export const coolingLabel = (v: string): string =>
+  lookup({ fr: COOLING_LABELS_FR, en: COOLING_LABELS_EN, ro: COOLING_LABELS_RO }, v);
 export const ventilationLabel = (v: string): string =>
-  lookup(VENTILATION_LABELS_FR, VENTILATION_LABELS_EN, v);
+  lookup({ fr: VENTILATION_LABELS_FR, en: VENTILATION_LABELS_EN, ro: VENTILATION_LABELS_RO }, v);
 export const lotLabel = (v: GestureLot): string =>
-  (config.lang === 'fr' ? LOT_LABELS_FR : LOT_LABELS_EN)[v];
+  ({ fr: LOT_LABELS_FR, en: LOT_LABELS_EN, ro: LOT_LABELS_RO })[config.lang][v];
 
 // ---------------------------------------------------------------------------
 // DSL partage pour les declencheurs des recommandations canicule
