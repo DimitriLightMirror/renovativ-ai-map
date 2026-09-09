@@ -197,6 +197,8 @@ const FULL_LOAD_HOURS: Record<EngineProfile, number> = {
   nl: 2000,
   us: 1800,
   dk: 2200, // climat danois plus froid, saison de chauffe plus longue
+  ro: 2100, // Tulcea/Dobrogea : hiver doux pour la Roumanie, saison de chauffe
+            // reglementaire 15 oct - 15 avr (chauffage urbain), proche du dk
 };
 
 /** Prix installe par kW de puissance PAC, en devise de la region. */
@@ -206,6 +208,8 @@ const HEAT_PUMP_PRICE_PER_KW: Record<EngineProfile, number> = {
   nl: 1000,
   us: 1000,
   dk: 7000, // DKK par kW (~940 EUR), cout d'installation comparable aux Pays-Bas
+  ro: 4000, // lei par kW (~800 EUR) : prix poses air-eau 28 000 - 57 000 lei
+            // pour 8-12 kW (GreenLead, CazaneCentrale), soit ~3 500-4 500 lei/kW
 };
 
 /** Repere les gestes "pompe a chaleur" du lot chauffage (id ou nom). */

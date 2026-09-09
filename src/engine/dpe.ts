@@ -14,8 +14,8 @@
 
 import type { EnergyLabel } from '../types';
 
-/** Profil de bandes : fr (DPE), uk (EPC), us (HERS), nl (Energielabel), dk (Energimaerke). */
-export type EngineProfile = 'fr' | 'uk' | 'us' | 'nl' | 'dk';
+/** Profil de bandes : fr (DPE), uk (EPC), us (HERS), nl (Energielabel), dk (Energimaerke), ro (CPE). */
+export type EngineProfile = 'fr' | 'uk' | 'us' | 'nl' | 'dk' | 'ro';
 
 const LABELS: EnergyLabel[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
@@ -45,12 +45,30 @@ const EP_THRESHOLDS_NL: readonly number[] = [120, 165, 205, 250, 300, 360];
  */
 const EP_THRESHOLDS_DK: readonly number[] = [55, 70, 110, 150, 190, 240];
 
+/**
+ * Bandes CPE Roumanie (Mc001-2022), kWh/m2/an d'energie primaire totale.
+ * L'echelle roumaine reelle en vigueur (integralement depuis juillet 2023)
+ * compte 8 classes, A+ a G :
+ *   A+ <= 56, A 56.1-78, B 78.1-154, C 154.1-238, D 238.1-323,
+ *   E 323.1-404, F 404.1-484, G > 484.
+ * Source : https://www.avest.ro/blog/?interpretare-date-certificat-energetic-exemplu-calcul-
+ * (grille Mc001/2022, consommation specifique annuelle d'energie primaire).
+ * Entree en vigueur Mc001/2022 : partielle en mars 2023, integrale en juillet 2023,
+ * cf. https://www.proidea.ro/comunicate-de-presa-6/modificarile-din-legea-372-2005-imposibil-de-aplicat-haosul-va-stapani-din-nou-sectorul-constructiilor-de-cladiri-din-romania-23361.shtml
+ * Le contrat moteur n'utilise que A..G : A+ est replie sur A (seuil 78
+ * absorbe A+), le reste suit Mc001-2022.
+ * Ancienne echelle Mc001/2006 (remplacee) pour reference : A <= 125 a
+ * G > 820 kWh/m2/an, cf. https://www.ppcenergy.ro/electripedia/ghid-utilitati/certificatul-energetic/
+ */
+const EP_THRESHOLDS_RO: readonly number[] = [78, 154, 238, 323, 404, 484];
+
 const EP_THRESHOLDS_BY_PROFILE: Record<EngineProfile, readonly number[]> = {
   fr: EP_THRESHOLDS_FR,
   uk: EP_THRESHOLDS_UK,
   us: EP_THRESHOLDS_US,
   nl: EP_THRESHOLDS_NL,
   dk: EP_THRESHOLDS_DK,
+  ro: EP_THRESHOLDS_RO,
 };
 
 /** Bornes visuelles de la jauge A..G par profil (derniere borne = plafond). */
@@ -60,6 +78,7 @@ const GAUGE_BOUNDS_BY_PROFILE: Record<EngineProfile, readonly number[]> = {
   us: [0, 55, 70, 85, 100, 115, 130, 180],
   nl: [0, 120, 165, 205, 250, 300, 360, 470],
   dk: [0, 55, 70, 110, 150, 190, 240, 320],
+  ro: [0, 78, 154, 238, 323, 404, 484, 640],
 };
 
 /** Couleurs officielles de l'echelle, de A (vert) a G (rouge). */

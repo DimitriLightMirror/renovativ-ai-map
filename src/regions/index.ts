@@ -25,8 +25,11 @@ import { HEATWAVE_RECS_NL } from '../content/heatwave-nl';
 import { REGULATION_DK } from '../content/regulation-dk';
 import { GESTURES_DK } from '../content/gestures-dk';
 import { HEATWAVE_RECS_DK } from '../content/heatwave-dk';
+import { REGULATION_RO } from '../content/regulation-ro';
+import { GESTURES_RO } from '../content/gestures-ro';
+import { HEATWAVE_RECS_RO } from '../content/heatwave-ro';
 
-export type RegionId = 'fr' | 'uk' | 'us' | 'nl' | 'dk';
+export type RegionId = 'fr' | 'uk' | 'us' | 'nl' | 'dk' | 'ro';
 export type RegionLanguage = 'fr' | 'en';
 
 export interface RegionContent {
@@ -203,6 +206,35 @@ export const REGIONS: RegionConfig[] = [
       regulation: REGULATION_DK,
       gestures: GESTURES_DK,
       heatwave: HEATWAVE_RECS_DK,
+    },
+  },
+  {
+    id: 'ro',
+    name: {
+      fr: 'Roumanie · Tulcea',
+      en: 'Romania · Tulcea',
+    },
+    shortName: { fr: 'Roumanie', en: 'Romania' },
+    language: 'en',
+    locale: 'ro-RO',
+    mapCenter: [45.17, 28.79],
+    mapZoom: 10,
+    certificateName: 'Certificat de Performanță Energetică',
+    certificateShortName: 'CPE',
+    currencySymbol: 'lei',
+    // Researched 2026 default: the 0.68 lei/kWh household cap expired on
+    // 30 June 2025; market offers run 1.06 to 1.63 lei/kWh.
+    // Source: https://solutiiverzi.ro/stiri-energie/preturi-energie-electrica-2026/
+    energyPrice: 1.3,
+    engineProfile: 'ro',
+    dataUrl: `${base}data/ro.json`,
+    sourceName: 'Microsoft Building Footprints + RPL2021',
+    disclaimer:
+      'Real building geometries from Microsoft Global Building Footprints (ODbL). Energy labels, envelope, systems, floors and summer comfort are modelled from the 2021 Romanian census (RPL2021) county distributions for Tulcea. Romania has no public building-level EPC database.',
+    content: {
+      regulation: REGULATION_RO,
+      gestures: GESTURES_RO,
+      heatwave: HEATWAVE_RECS_RO,
     },
   },
 ];
