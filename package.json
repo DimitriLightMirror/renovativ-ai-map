@@ -2,7 +2,7 @@
   "name": "renovativ-ai-map",
   "private": true,
   "version": "0.1.0",
-  "description": "Interactive map of real building stocks — energy labels, renovation scenarios and heatwave readiness across FR (Menton/06), London, NYC, Randstad and Copenhagen.",
+  "description": "Interactive map of real building stocks — energy labels, renovation scenarios and heatwave readiness across FR (Menton/06), London, NYC, Randstad, Copenhagen and Tulcea.",
   "homepage": "https://dimitrilightmirror.github.io/renovativ-ai-map/",
   "type": "module",
   "scripts": {

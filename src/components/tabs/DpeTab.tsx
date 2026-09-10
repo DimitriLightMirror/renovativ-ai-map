@@ -101,6 +101,8 @@ export default function DpeTab({ building, region }: DpeTabProps) {
   const t = stringsFor(region.language).certificate;
   const items = region.content.regulation.filter((r) => r.relevance.includes('certificate'));
   const bounds = gaugeBounds(region.engineProfile);
+  const dualCriterion = region.engineProfile === 'fr';
+  const showClimate = dualCriterion || c.ges > 0;
 
   return (
     <>
@@ -114,24 +116,28 @@ export default function DpeTab({ building, region }: DpeTabProps) {
                 {c.label}
               </span>
             </div>
-            <div className="dpe-hero__badge-block">
-              <span className="card__label">{t.climate}</span>
-              <span className={`dpe-badge dpe-badge--lg dpe-${c.gesLabel.toLowerCase()}`}>
-                {c.gesLabel}
-              </span>
-            </div>
+            {showClimate && (
+              <div className="dpe-hero__badge-block">
+                <span className="card__label">{t.climate}</span>
+                <span className={`dpe-badge dpe-badge--lg dpe-${c.gesLabel.toLowerCase()}`}>
+                  {c.gesLabel}
+                </span>
+              </div>
+            )}
           </div>
           <div className="dpe-hero__values">
             <p>
               <strong>{formatEp(c.ep)}</strong> {t.primaryEnergySuffix}
             </p>
-            <p>
-              <strong>{formatGes(c.ges)}</strong> {t.gesSuffix}
-            </p>
+            {showClimate && (
+              <p>
+                <strong>{formatGes(c.ges)}</strong> {t.gesSuffix}
+              </p>
+            )}
           </div>
         </div>
         <DpeGauge ep={c.ep} label={c.label} bounds={bounds} ariaLabel={t.gaugeAriaLabel} />
-        <p className="note">{t.note}</p>
+        <p className="note">{dualCriterion ? t.note : t.noteEnergyOnly}</p>
       </section>
 
       <section className="detail-panel__section">
@@ -141,10 +147,12 @@ export default function DpeTab({ building, region }: DpeTabProps) {
             <p className="card__label">{t.annualConsumption}</p>
             <p className="card__value">{formatAnnualKwh(building.annualConsumptionKwhEp)}</p>
           </div>
-          <div className="card">
-            <p className="card__label">{t.annualEmissions}</p>
-            <p className="card__value">{formatAnnualGes(building.annualGesKgCo2)}</p>
-          </div>
+          {showClimate && (
+            <div className="card">
+              <p className="card__label">{t.annualEmissions}</p>
+              <p className="card__value">{formatAnnualGes(building.annualGesKgCo2)}</p>
+            </div>
+          )}
           <div className="card">
             <p className="card__label">{t.annualCost}</p>
             <p className="card__value">{formatCurrency(building.annualEnergyCostEur)}</p>

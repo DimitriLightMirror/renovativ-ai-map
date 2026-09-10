@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Building, EnergyLabel } from './types';
+import type { Building } from './types';
 import { getCached, loadRegion, searchIn, statsOf } from './data';
 import {
   dkNationalAvailable,
-  loadDkManifest,
   loadDkViewport,
   searchDkCached,
   MIN_ZOOM_LOAD,
-  type DkManifest,
 } from './data/denmarkNational';
 import {
   DEFAULT_REGION_ID,
@@ -42,9 +40,19 @@ export default function App() {
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const [dkReady, setDkReady] = useState(false);
   const [dkNational, setDkNational] = useState(false);
-  const [dkManifest, setDkManifest] = useState<DkManifest | null>(null);
   const [viewportHint, setViewportHint] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const viewportToken = useRef(0);
+
+  const mapRegion = useMemo((): typeof region => {
+    if (region.id !== 'dk' || !dkNational) return region;
+    return {
+      ...region,
+      mapCenter: region.mapCenterNational ?? region.mapCenter,
+      mapZoom: region.mapZoomNational ?? region.mapZoom,
+      disclaimer: region.disclaimerNational ?? region.disclaimer,
+    };
+  }, [region, dkNational]);
 
   useEffect(() => {
     setFormatConfig(region.locale, region.currencySymbol, region.language);
@@ -57,7 +65,6 @@ export default function App() {
       const ok = await dkNationalAvailable();
       if (cancelled) return;
       setDkNational(ok);
-      if (ok) setDkManifest(await loadDkManifest());
       setDkReady(true);
     })();
     return () => {
@@ -67,6 +74,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
+    setLoadError(null);
 
     if (regionId === 'dk') {
       if (!dkReady) {
@@ -91,6 +99,7 @@ export default function App() {
       return;
     }
 
+    setBuildings([]);
     setLoading(true);
     loadRegion(regionId)
       .then((data) => {
@@ -100,7 +109,10 @@ export default function App() {
         setViewportHint(null);
       })
       .catch(() => {
-        if (!cancelled) setLoading(false);
+        if (cancelled) return;
+        setBuildings([]);
+        setLoading(false);
+        setLoadError(stringsFor(getRegion(regionId).language).header.loadError);
       });
 
     return () => {
@@ -139,16 +151,7 @@ export default function App() {
     [regionId, dkNational],
   );
 
-  const stats = useMemo(() => {
-    if (regionId === 'dk' && dkManifest) {
-      return {
-        total: dkManifest.total,
-        perLabel: dkManifest.perLabel as Record<EnergyLabel, number>,
-        perCity: statsOf(buildings).perCity,
-      };
-    }
-    return statsOf(buildings);
-  }, [buildings, regionId, dkManifest]);
+  const stats = useMemo(() => statsOf(buildings), [buildings]);
 
   const handleRegionChange = useCallback((id: RegionId) => {
     setRegionId(id);
@@ -221,7 +224,7 @@ export default function App() {
       <main className="map-container">
         <MapView
           buildings={buildings}
-          region={region}
+          region={mapRegion}
           colorMode={colorMode}
           onColorModeChange={setColorMode}
           selectedId={selected?.id ?? null}
@@ -237,13 +240,19 @@ export default function App() {
           </div>
         )}
 
+        {loadError && !loading && (
+          <div className="map-loading" role="alert">
+            {loadError}
+          </div>
+        )}
+
         {viewportHint && !loading && (
           <div className="map-loading" role="status" style={{ opacity: 0.92 }}>
             {viewportHint}
           </div>
         )}
 
-        <BuildingPanel building={selected} region={region} onClose={() => setSelected(null)} />
+        <BuildingPanel building={selected} region={mapRegion} onClose={() => setSelected(null)} />
 
         <footer className="stats-bar" aria-label={t.stats.ariaLabel}>
           <span className="stats-bar__chip">

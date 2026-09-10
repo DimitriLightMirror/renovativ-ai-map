@@ -77,7 +77,7 @@ export function searchIn(buildings: Building[], query: string): Building[] {
     if (
       normalize(b.address).includes(q) ||
       normalize(b.city).includes(q) ||
-      b.postcode.includes(q)
+      normalize(b.postcode).includes(q)
     ) {
       results.push(b);
       if (results.length >= SEARCH_LIMIT) break;

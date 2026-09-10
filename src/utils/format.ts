@@ -167,6 +167,7 @@ const WALL_INSULATION_LABELS_FR: Record<string, string> = {
   iti: 'Par l’intérieur',
   ite: 'Par l’extérieur',
   repartie: 'Répartie',
+  cavite_vide: 'Cavité non isolée',
 };
 
 const WALL_INSULATION_LABELS_EN: Record<string, string> = {
@@ -174,6 +175,7 @@ const WALL_INSULATION_LABELS_EN: Record<string, string> = {
   iti: 'Internal',
   ite: 'External',
   repartie: 'Distributed',
+  cavite_vide: 'Unfilled cavity',
 };
 
 const ROOF_TYPE_LABELS_FR: Record<string, string> = {
@@ -235,13 +237,21 @@ const SYSTEM_KIND_LABELS_FR: Record<string, string> = {
   chaudiere_gaz_condensation: 'Chaudière gaz à condensation',
   chaudiere_fioul: 'Chaudière fioul',
   chaudiere_bois: 'Chaudière bois',
+  chaudiere: 'Chaudière',
   pac_air_eau: 'Pompe à chaleur air/eau',
   pac_air_air: 'Pompe à chaleur air/air',
   radiateurs_electriques: 'Radiateurs électriques',
   radiateurs_electriques_appoint: 'Radiateurs électriques d’appoint',
   convecteurs_electriques: 'Convecteurs électriques',
   poele_bois: 'Poêle à bois',
+  reseau_chaleur: 'Réseau de chaleur',
   reseau_chaleur_urbain: 'Réseau de chaleur urbain',
+  emetteurs_bas_temperature: 'Émetteurs basse température',
+  emetteurs_basse_temperature: 'Émetteurs basse température',
+  cv_ketel: 'Chaudière (CV-ketel)',
+  cv_ketel_hr: 'Chaudière à condensation (HR)',
+  cv_ketel_combi: 'Chaudière mixte (CV-combi)',
+  stadsverwarming: 'Chauffage urbain',
   chauffe_eau_electrique: 'Chauffe-eau électrique',
   chauffe_eau_thermodynamique: 'Chauffe-eau thermodynamique',
   chauffe_bain_gaz: 'Chauffe-bain gaz',
@@ -262,8 +272,15 @@ const SYSTEM_KIND_LABELS_EN: Record<string, string> = {
   radiateurs_electriques_appoint: 'Backup electric radiators',
   convecteurs_electriques: 'Electric convectors',
   poele_bois: 'Wood stove',
+  reseau_chaleur: 'District heating',
   reseau_chaleur_urbain: 'District heating network',
   district_steam_coned: 'District steam (Con Edison)',
+  emetteurs_bas_temperature: 'Low-temperature emitters',
+  emetteurs_basse_temperature: 'Low-temperature emitters',
+  cv_ketel: 'Gas boiler (CV-ketel)',
+  cv_ketel_hr: 'Condensing gas boiler (HR)',
+  cv_ketel_combi: 'Combi boiler (CV-combi)',
+  stadsverwarming: 'District heating',
   chauffe_eau_electrique: 'Electric water heater',
   chauffe_eau_thermodynamique: 'Heat pump water heater',
   chauffe_bain_gaz: 'Gas water heater',
@@ -348,6 +365,7 @@ const WALL_INSULATION_LABELS_RO: Record<string, string> = {
   iti: 'Din interior',
   ite: 'Din exterior',
   repartie: 'Repartizată',
+  cavite_vide: 'Cavitate neizolată',
 };
 
 const ROOF_TYPE_LABELS_RO: Record<string, string> = {
@@ -389,8 +407,15 @@ const SYSTEM_KIND_LABELS_RO: Record<string, string> = {
   radiateurs_electriques_appoint: 'Radiatoare electrice de rezervă',
   convecteurs_electriques: 'Convectoare electrice',
   poele_bois: 'Sobă pe lemne',
+  reseau_chaleur: 'Termoficare',
   reseau_chaleur_urbain: 'Termoficare urbană',
   district_steam_coned: 'Abur urban (Con Edison)',
+  emetteurs_bas_temperature: 'Radiatoare de temperatură joasă',
+  emetteurs_basse_temperature: 'Radiatoare de temperatură joasă',
+  cv_ketel: 'Centrală pe gaz (CV-ketel)',
+  cv_ketel_hr: 'Centrală în condensare (HR)',
+  cv_ketel_combi: 'Centrală mixtă (CV-combi)',
+  stadsverwarming: 'Termoficare',
   chauffe_eau_electrique: 'Boiler electric',
   chauffe_eau_thermodynamique: 'Boiler termodinamic',
   chauffe_bain_gaz: 'Boiler pe gaz',

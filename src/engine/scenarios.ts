@@ -6,6 +6,7 @@
  * DSL d'applicabilite : conditions separees par ';' sur des chemins du
  * batiment (ex. "envelope.wallInsulation=aucune;constructionYear<1975").
  * Operateurs : =, !=, <, >. Le litteral `null` matche null/absent.
+ * Sur = et !=, `a|b` liste des alternatives (ex. energy!=pac|reseau_chaleur).
  * Chaine vide = toujours applicable.
  */
 
@@ -99,6 +100,12 @@ function parseCondition(raw: string): Condition | null {
   };
 }
 
+/** Split `a|b|c` alternatives on equality (and their negation). */
+function expectedSet(expected: string | number | boolean | null): Array<string | number | boolean | null> {
+  if (typeof expected !== 'string' || !expected.includes('|')) return [expected];
+  return expected.split('|').map((part) => parseLiteral(part.trim()));
+}
+
 function evalCondition(building: Building, cond: Condition): boolean {
   const actual = readPath(building, cond.path);
   const expected = cond.value;
@@ -111,9 +118,9 @@ function evalCondition(building: Building, cond: Condition): boolean {
 
   switch (cond.op) {
     case '=':
-      return actual === expected;
+      return expectedSet(expected).some((v) => actual === v);
     case '!=':
-      return actual !== expected;
+      return expectedSet(expected).every((v) => actual !== v);
     case '<':
     case '>': {
       if (typeof actual !== 'number' || typeof expected !== 'number') return false;
@@ -213,7 +220,7 @@ const HEAT_PUMP_PRICE_PER_KW: Record<EngineProfile, number> = {
 };
 
 /** Repere les gestes "pompe a chaleur" du lot chauffage (id ou nom). */
-const HEAT_PUMP_PATTERN = /pac|heat[-_\s]?pump|warmtepomp|pompe/i;
+const HEAT_PUMP_PATTERN = /pac|heat[-_\s]?pump|warmtepomp|varmepumpe|pomp[aeăâ]/i;
 /** Hybride / appoint : prix forfaitaire, pas le stack capacitaire ASHP. */
 const HYBRID_HEAT_PUMP_PATTERN = /hybride|hybrid/i;
 

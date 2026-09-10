@@ -72,6 +72,8 @@ export default function MapView({
   colorModeRef.current = colorMode;
   const onViewportChangeRef = useRef(onViewportChange);
   onViewportChangeRef.current = onViewportChange;
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
   const [infoOpen, setInfoOpen] = useState(false);
 
   const t = stringsFor(region.language);
@@ -177,8 +179,9 @@ export default function MapView({
     }
 
     for (const b of buildings) {
-      if (markers.has(b.id)) continue;
       buildingsRef.current.set(b.id, b);
+      if (markers.has(b.id)) continue;
+      const id = b.id;
       const marker = L.circleMarker([b.lat, b.lng], {
         radius: radiusForZoom(map.getZoom()),
         fillOpacity: 0.85,
@@ -186,7 +189,10 @@ export default function MapView({
         color: '#ffffff',
         fillColor: markerColor(b, colorModeRef.current),
       });
-      marker.on('click', () => onSelect(b));
+      marker.on('click', () => {
+        const current = buildingsRef.current.get(id);
+        if (current) onSelectRef.current(current);
+      });
       // Certaines regions n'ont pas d'adresse reelle (ro) : ne pas afficher ", Ville".
       marker.bindTooltip(b.address ? `${b.address}, ${b.city}` : b.city, {
         direction: 'top',

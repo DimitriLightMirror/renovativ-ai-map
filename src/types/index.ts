@@ -8,12 +8,12 @@
 // Geography / country
 // ---------------------------------------------------------------------------
 
-export type CountryCode = 'FR' | 'UK' | 'US';
+export type CountryCode = 'FR' | 'UK' | 'US' | 'NL' | 'DK' | 'RO';
 
 export interface CountryConfig {
   code: CountryCode;
-  language: 'fr' | 'en';
-  currency: 'EUR' | 'GBP' | 'USD';
+  language: 'fr' | 'en' | 'ro';
+  currency: 'EUR' | 'GBP' | 'USD' | 'DKK' | 'RON';
   currencySymbol: string;
   /** Local name of the energy performance certificate: "DPE" (FR), "EPC" (UK), "HERS Index" (US) */
   certificateName: string;
@@ -59,7 +59,7 @@ export interface EnergySystem {
 
 export interface Envelope {
   wallMaterial: string;        // 'beton' | 'brique' | 'pierre' | 'bois' ...
-  wallInsulation: string;      // 'aucune' | 'iti' | 'ite' | 'repartie'
+  wallInsulation: string;      // 'aucune' | 'iti' | 'ite' | 'repartie' | 'cavite_vide'
   uWall: number;               // W/m²K
   roofType: string;            // 'terrasse' | 'inclinee'
   uRoof: number;

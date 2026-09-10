@@ -265,7 +265,7 @@ export const GESTURES_NL: RenovationGesture[] = [
     epSavingPct: 0.5,
     gesSavingPct: 0.7,
     dhReductionPct: 0,
-    applicableWhen: 'systems.heating.energy!=pac',
+    applicableWhen: 'systems.heating.energy!=pac|reseau_chaleur',
     requiresGestureIds: ['ltv_radiatoren'],
     regulationRefs: ['isde', 'svn', 'trias_energetica', 'label_c_rental_2030'],
   },

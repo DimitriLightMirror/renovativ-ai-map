@@ -73,6 +73,10 @@ export interface RegionConfig {
   sourceName: string;
   /** Note d'honnetete sur les champs modelises, dans la langue de la region. */
   disclaimer: string;
+  /** Optional override when a national tiled dataset is active (Denmark). */
+  disclaimerNational?: string;
+  mapCenterNational?: [number, number];
+  mapZoomNational?: number;
   /**
    * Fond de carte. Defaut : OSM carto. Pour les regions dont les batiments
    * viennent de footprints detectees sur imagerie satellite (MSBF), le fond
@@ -211,8 +215,10 @@ export const REGIONS: RegionConfig[] = [
     shortName: { fr: 'Danemark', en: 'Denmark', ro: 'Danemarca' },
     language: 'en',
     locale: 'da-DK',
-    mapCenter: [56.2, 10.4],
-    mapZoom: 7,
+    mapCenter: [55.68, 12.57],
+    mapZoom: 12,
+    mapCenterNational: [56.2, 10.4],
+    mapZoomNational: 7,
     certificateName: 'Energimærke',
     certificateShortName: 'Energimærke',
     currencySymbol: 'kr.',
@@ -221,6 +227,8 @@ export const REGIONS: RegionConfig[] = [
     dataUrl: `${base}data/dk.json`,
     sourceName: 'EMOData (Energistyrelsen)',
     disclaimer:
+      'Copenhagen-area EMOData sample. Real energy labels and addresses from the Danish Energy Agency. Envelope attributes, floor counts and summer comfort are modelled. Most homes use district heating (fjernvarme); bills use a fuel-aware DKK tariff.',
+    disclaimerNational:
       'National EMOData download (local tiles). Real energy labels and addresses from the Danish Energy Agency. Envelope attributes, floor counts and summer comfort are modelled. Most homes use district heating (fjernvarme); bills use a fuel-aware DKK tariff. Zoom in to load buildings; click one for the full Renovativ diagnosis.',
     content: {
       regulation: REGULATION_DK,

@@ -213,9 +213,13 @@ function mapWall(description) {
   else if (d.includes('timber frame')) material = 'bois';
   else if (d.includes('system built') || d.includes('concrete')) material = 'beton';
   let insulation = 'aucune';
+  const uninsulated = d.includes('no insulation') || d.includes('not insulated');
   if (d.includes('external insulation')) insulation = 'ite';
-  else if (d.includes('internal insulation') || d.includes('filled cavity') ||
-           (d.includes('insulated') && !d.includes('no insulation') && !d.includes('not insulated'))) insulation = 'iti';
+  else if (d.includes('filled cavity')) insulation = 'iti';
+  else if (d.includes('internal insulation')) insulation = 'iti';
+  else if (d.includes('cavity') && uninsulated) insulation = 'cavite_vide';
+  else if (d.includes('cavity') && !d.includes('insulated')) insulation = 'cavite_vide';
+  else if (d.includes('insulated') && !uninsulated) insulation = 'iti';
   return { material, insulation };
 }
 

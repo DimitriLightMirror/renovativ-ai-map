@@ -11,6 +11,7 @@ export interface ChromeStrings {
   header: {
     regionSelectorLabel: string;
     loading: string;
+    loadError: string;
   };
   search: {
     placeholder: string;
@@ -86,6 +87,7 @@ export interface ChromeStrings {
     gesSuffix: string;
     gaugeAriaLabel: string;
     note: string;
+    noteEnergyOnly: string;
     annualTitle: string;
     annualConsumption: string;
     annualEmissions: string;
@@ -127,6 +129,7 @@ const fr: ChromeStrings = {
   header: {
     regionSelectorLabel: 'Choisir un pays',
     loading: 'Chargement des données…',
+    loadError: 'Impossible de charger les bâtiments de cette région.',
   },
   search: {
     placeholder: 'Rechercher une adresse, une ville…',
@@ -210,6 +213,8 @@ const fr: ChromeStrings = {
     gaugeAriaLabel: 'Classe énergie',
     note:
       'Consommation d’énergie primaire rapportée à la surface de plancher. La classe finale est la moins bonne des deux étiquettes.',
+    noteEnergyOnly:
+      'Consommation d’énergie primaire rapportée à la surface de plancher.',
     annualTitle: 'Chiffres annuels',
     annualConsumption: 'Consommation annuelle',
     annualEmissions: 'Émissions annuelles',
@@ -254,6 +259,7 @@ const en: ChromeStrings = {
   header: {
     regionSelectorLabel: 'Choose a country',
     loading: 'Loading data…',
+    loadError: 'Could not load buildings for this region.',
   },
   search: {
     placeholder: 'Search for an address or city…',
@@ -337,6 +343,7 @@ const en: ChromeStrings = {
     gaugeAriaLabel: 'Energy rating',
     note:
       'Energy use per square metre of floor area. The final rating is the worst of the energy and climate scores.',
+    noteEnergyOnly: 'Energy use per square metre of floor area.',
     annualTitle: 'Annual figures',
     annualConsumption: 'Annual consumption',
     annualEmissions: 'Annual emissions',
@@ -380,6 +387,7 @@ const ro: ChromeStrings = {
   header: {
     regionSelectorLabel: 'Alege o țară',
     loading: 'Se încarcă datele…',
+    loadError: 'Nu s-au putut încărca clădirile din această regiune.',
   },
   search: {
     placeholder: 'Caută o adresă sau un oraș…',
@@ -407,7 +415,7 @@ const ro: ChromeStrings = {
     moreInfoShow: 'Află mai multe',
     moreInfoHide: 'Ascunde explicația',
     infoCertificate:
-      '{certificate} clasează fiecare clădire de la A la G după consumul de energie și emisiile de CO2. Clasa reținută este, de regulă, cea mai slabă dintre cei doi indicatori. Clasele F și G semnalează clădirile cele mai puțin performante, prioritare pentru renovare.',
+      '{certificate} clasează fiecare clădire de la A la G după consumul de energie. Clasele F și G semnalează clădirile cele mai puțin performante, prioritare pentru renovare.',
     infoComfort:
       'Confortul de vară se măsoară în grade-ore de disconfort: totalul depășirilor de temperatură interioară pe sezonul cald, fără aer condiționat. Proiecția de aici ține cont de încălzirea așteptată în 2050 și de insula de căldură urbană.',
     osmAttribution:
@@ -463,6 +471,7 @@ const ro: ChromeStrings = {
     gaugeAriaLabel: 'Clasa energetică',
     note:
       'Consumul de energie primară raportat la suprafața utilă. Clasa finală este cea mai slabă dintre cele două clase.',
+    noteEnergyOnly: 'Consumul de energie primară raportat la suprafața utilă.',
     annualTitle: 'Cifre anuale',
     annualConsumption: 'Consum anual',
     annualEmissions: 'Emisii anuale',

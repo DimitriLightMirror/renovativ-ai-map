@@ -1,7 +1,7 @@
 # Renovativ AI Map
 
 Public interactive map of real building stocks: energy certificates (DPE, EPC,
-HERS, Energielabel, Energimærke), costed renovation scenarios and heatwave
+HERS, Energielabel, Energimærke, CPE), costed renovation scenarios and heatwave
 readiness at building scale.
 
 Live site: https://dimitrilightmirror.github.io/renovativ-ai-map/
@@ -35,6 +35,7 @@ Other fetch pipelines (not wired as npm scripts): `scripts/fetch-london.mjs`,
 | `us` | Manhattan (NYC) | LL84 / PLUTO / DoITT | HERS / LL84 | $ |
 | `nl` | Randstad | PDOK BAG | Energielabel (modelled) | € |
 | `dk` | Copenhagen (demo) | EMOData | Energimærke | kr. |
+| `ro` | Tulcea | MSBF + RPL2021 | CPE (modelled) | lei |
 
 France pipeline notes:
 
