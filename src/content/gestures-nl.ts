@@ -3,14 +3,16 @@
  * Mode 'simple': macro gestures for the general public.
  * Mode 'detail': variants shown at audit level.
  *
- * Costs: indicative 2025 EUR, installation included. Where possible they
- * follow ISDE/SVV reference amounts and common Dutch market ranges:
+ * Costs: indicative 2026 EUR, installation included. Envelope, glass, heat
+ * pumps and PV follow ISDE/SVV reference bands. Shading, WTW, HPWH and
+ * draught-proofing were retuned off Dutch installer quotes so they are no
+ * longer leftover French euro amounts:
  *   spouwmuurisolatie 20-35 €/m2, dakisolatie 40-70 €/m2,
  *   vloerisolatie 25-45 €/m2, HR++ glas 80-150 €/m2, triple glas 150-250 €/m2,
  *   gevelisolatie 90-140 €/m2, warmtepomp lucht-water 6000-12000 €,
  *   hybride warmtepomp 4000-7000 €, zonnepanelen 200-300 €/m2,
- *   zonneboiler 3000-5000 €, WTW ventilatie 3000-5500 €.
- * Figures not in this list are approximations pending verified pricing.
+ *   zonneboiler 3000-5000 €, WTW ventilatie 4000-6500 €,
+ *   buitenzonwering 150-280 €/m2, rolluiken 350-500 €/m2.
  * `applicableWhen` uses the shared DSL over Building paths.
  */
 
@@ -212,8 +214,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'protections_solaires',
     mode: 'simple',
     description:
-      'External screens, blinds or shutters on south, east and west windows. Blocks the sun before it hits the glass: the most effective TOjuli measure for the existing stock. Cost per m2 of glass (approximation pending verified pricing).',
-    costPerM2: 250,
+      'External screens, blinds or shutters on south, east and west windows. Blocks the sun before it hits the glass: the most effective TOjuli measure for the existing stock. Cost per m2 of glass.',
+    costPerM2: 220,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.28,
@@ -227,8 +229,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'protections_solaires',
     mode: 'detail',
     description:
-      'Insulated roller shutters with timer control. Closed by day in summer they limit overheating; closed at night in winter they add thermal resistance. Cost per m2 of glass (approximation pending verified pricing).',
-    costPerM2: 300,
+      'Insulated roller shutters with timer control. Closed by day in summer they limit overheating; closed at night in winter they add thermal resistance. Cost per m2 of glass.',
+    costPerM2: 420,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.22,
@@ -242,8 +244,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'protections_solaires',
     mode: 'detail',
     description:
-      'Reflective film on exposed glazing. Quick and cheap, less effective than external shading, replace after about ten years. Cost per m2 of glass (approximation pending verified pricing).',
-    costPerM2: 60,
+      'Reflective film on exposed glazing. Quick and cheap, less effective than external shading, replace after about ten years. Cost per m2 of glass.',
+    costPerM2: 70,
     epSavingPct: 0.01,
     gesSavingPct: 0.01,
     dhReductionPct: 0.15,
@@ -353,8 +355,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'ecs',
     mode: 'simple',
     description:
-      'Domestic hot water from a heat pump cylinder on extracted or outdoor air. Uses two to three times less energy than direct electric or boiler-fired hot water. Fixed price installed (approximation pending verified pricing).',
-    fixedCost: 2800,
+      'Domestic hot water from a heat pump cylinder on extracted or outdoor air. Uses two to three times less energy than direct electric or boiler-fired hot water. Fixed price installed.',
+    fixedCost: 3200,
     epSavingPct: 0.07,
     gesSavingPct: 0.09,
     dhReductionPct: 0,
@@ -400,8 +402,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'refroidissement',
     mode: 'detail',
     description:
-      'A controlled ventilation unit that purges stored heat at night. Effective on medium and heavy construction. Fixed price with control (approximation pending verified pricing).',
-    fixedCost: 2200,
+      'A controlled ventilation unit that purges stored heat at night. Effective on medium and heavy construction. Fixed price with control.',
+    fixedCost: 2600,
     epSavingPct: 0.01,
     gesSavingPct: 0.01,
     dhReductionPct: 0.22,
@@ -417,8 +419,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'ventilation',
     mode: 'simple',
     description:
-      'Balanced mechanical ventilation with heat recovery (WTW). Recovers heat from extracted air, filters incoming air, and a summer bypass supports night purging. Fixed price installed (3000-5500 € range).',
-    fixedCost: 4200,
+      'Balanced mechanical ventilation with heat recovery (WTW). Recovers heat from extracted air, filters incoming air, and a summer bypass supports night purging. Fixed price installed (4000-6500 € range).',
+    fixedCost: 4800,
     epSavingPct: 0.1,
     gesSavingPct: 0.1,
     dhReductionPct: 0.1,
@@ -496,8 +498,8 @@ export const GESTURES_NL: RenovationGesture[] = [
     lot: 'usage',
     mode: 'detail',
     description:
-      'Sealing strips and gap sealing around windows, doors and letterboxes. Stops draughts at the source for very little money. Fixed price per dwelling (approximation pending verified pricing).',
-    fixedCost: 250,
+      'Sealing strips and gap sealing around windows, doors and letterboxes. Stops draughts at the source for very little money. Fixed price per dwelling.',
+    fixedCost: 180,
     epSavingPct: 0.04,
     gesSavingPct: 0.04,
     dhReductionPct: 0.01,

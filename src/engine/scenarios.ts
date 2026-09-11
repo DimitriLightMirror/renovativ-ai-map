@@ -211,9 +211,9 @@ const FULL_LOAD_HOURS: Record<EngineProfile, number> = {
 /** Prix installe par kW de puissance PAC, en devise de la region. */
 const HEAT_PUMP_PRICE_PER_KW: Record<EngineProfile, number> = {
   fr: 900,
-  uk: 950,
+  uk: 1100, // GBP/kW, MCS-installed ASHP ~£13-18k for 8-12 kW
   nl: 1000,
-  us: 1000,
+  us: 1400, // USD/kW, NYC cold-climate ducted ~$12.5-23k for 3 ton
   dk: 7000, // DKK par kW (~940 EUR), cout d'installation comparable aux Pays-Bas
   ro: 4000, // lei par kW (~800 EUR) : prix poses air-eau 28 000 - 57 000 lei
             // pour 8-12 kW (GreenLead, CazaneCentrale), soit ~3 500-4 500 lei/kW

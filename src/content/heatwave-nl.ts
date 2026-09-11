@@ -4,7 +4,8 @@
  * maritime climate that is getting warmer. The `trigger` field uses the
  * shared DSL over Building paths; empty string means always relevant.
  * indicativeCostEUR: indicative range per dwelling or typical office floor,
- * 2025 EUR, approximations pending verified pricing.
+ * 2026 EUR. Stopgap curtain and behavioural bands were un-cloned from the
+ * French/UK files; shading and WTW sit on Dutch installer ranges.
  */
 
 import type { HeatwaveRecommendation } from '../types';
@@ -18,7 +19,7 @@ export const HEATWAVE_RECS_NL: HeatwaveRecommendation[] = [
     trigger: 'envelope.solarProtection=false',
     priority: 'essentiel',
     regulationRefs: ['tojuli_nta8800', 'beng'],
-    indicativeCostEUR: [800, 4500],
+    indicativeCostEUR: [1000, 5000],
   },
   {
     id: 'nachtventilatie',
@@ -98,7 +99,7 @@ export const HEATWAVE_RECS_NL: HeatwaveRecommendation[] = [
     trigger: 'systems.ventilation!=vmc_double_flux',
     priority: 'recommande',
     regulationRefs: ['tojuli_nta8800', 'beng'],
-    indicativeCostEUR: [3000, 5500],
+    indicativeCostEUR: [3500, 6500],
   },
   {
     id: 'hittebronnen_beperken',
@@ -108,7 +109,7 @@ export const HEATWAVE_RECS_NL: HeatwaveRecommendation[] = [
     trigger: '',
     priority: 'essentiel',
     regulationRefs: ['tojuli_nta8800'],
-    indicativeCostEUR: [0, 150],
+    indicativeCostEUR: [0, 80],
   },
   {
     id: 'koele_ruimte',
@@ -128,6 +129,6 @@ export const HEATWAVE_RECS_NL: HeatwaveRecommendation[] = [
     trigger: 'envelope.solarProtection=false',
     priority: 'optionnel',
     regulationRefs: ['tojuli_nta8800'],
-    indicativeCostEUR: [80, 500],
+    indicativeCostEUR: [50, 350],
   },
 ];

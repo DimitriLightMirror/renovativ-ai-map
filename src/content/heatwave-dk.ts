@@ -1,3 +1,10 @@
+/**
+ * Heatwave preparation recommendations, Denmark.
+ * indicativeCostEUR: indicative range in Danish kroner 2026 (field name
+ * kept from the shared contract). Bands are local installer ranges, not
+ * French euros multiplied by a messy FX factor.
+ */
+
 import type { HeatwaveRecommendation } from '../types';
 
 export const HEATWAVE_RECS_DK: HeatwaveRecommendation[] = [
@@ -9,7 +16,7 @@ export const HEATWAVE_RECS_DK: HeatwaveRecommendation[] = [
     trigger: 'envelope.solarProtection=false',
     priority: 'essentiel',
     regulationRefs: ['br18'],
-    indicativeCostEUR: [8000, 30000],
+    indicativeCostEUR: [12000, 45000],
   },
   {
     id: 'dk-night-ventilation',
@@ -19,7 +26,7 @@ export const HEATWAVE_RECS_DK: HeatwaveRecommendation[] = [
     trigger: 'systems.cooling=null',
     priority: 'essentiel',
     regulationRefs: ['br18'],
-    indicativeCostEUR: [0, 12000],
+    indicativeCostEUR: [0, 18000],
   },
   {
     id: 'dk-roof-summer',
@@ -29,7 +36,7 @@ export const HEATWAVE_RECS_DK: HeatwaveRecommendation[] = [
     trigger: 'envelope.uRoof>0.25',
     priority: 'recommande',
     regulationRefs: ['br18', 'energirenoveringspuljen'],
-    indicativeCostEUR: [30000, 150000],
+    indicativeCostEUR: [45000, 200000],
   },
   {
     id: 'dk-ceiling-fans',
@@ -39,6 +46,6 @@ export const HEATWAVE_RECS_DK: HeatwaveRecommendation[] = [
     trigger: 'systems.hasCeilingFans=false',
     priority: 'recommande',
     regulationRefs: ['klimaaftale'],
-    indicativeCostEUR: [1500, 8000],
+    indicativeCostEUR: [2500, 12000],
   },
 ];

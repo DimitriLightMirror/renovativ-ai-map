@@ -2,7 +2,9 @@
  * Renovation gesture database, UK pathway.
  * Mode 'simple': macro-gestures shown to the general public.
  * Mode 'detail': variants shown at audit level.
- * Indicative costs 2025, England and Wales, installation included, pounds sterling.
+ * Indicative costs 2026, England and Wales, installation included, pounds sterling.
+ * Envelope and systems were retuned off Energy Saving Trust / MCS / Checkatrade
+ * bands so they are no longer French euro amounts reused as pounds.
  * applicableWhen uses the shared DSL over Building paths.
  */
 
@@ -17,7 +19,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Mineral wool or bonded bead injected into the cavity through drilled holes. The cheapest major upgrade on interwar and post-war homes, done in a day. Cost per m² of wall.',
-    costPerM2: 25,
+    costPerM2: 22,
     epSavingPct: 0.18,
     gesSavingPct: 0.18,
     dhReductionPct: 0.03,
@@ -34,7 +36,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Insulation boards fixed to the outside of solid walls and finished with render or cladding, 90 to 150 mm. Removes thermal bridges and refreshes the facade in the same job. Cost per m² of wall.',
-    costPerM2: 115,
+    costPerM2: 160,
     epSavingPct: 0.2,
     gesSavingPct: 0.2,
     dhReductionPct: 0.05,
@@ -49,7 +51,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Insulated lining fitted to solid walls from the inside, 60 to 100 mm. Used where the facade cannot change, for example in conservation areas. Loses a few centimetres of room depth per wall. Cost per m² of wall.',
-    costPerM2: 70,
+    costPerM2: 90,
     epSavingPct: 0.15,
     gesSavingPct: 0.15,
     dhReductionPct: 0.03,
@@ -64,7 +66,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Internal lining in wood fibre, hemp or cork board, breathable for solid-walled Victorian stock. Good summer thermal lag and a favourable carbon balance. Cost per m² of wall.',
-    costPerM2: 85,
+    costPerM2: 105,
     epSavingPct: 0.15,
     gesSavingPct: 0.16,
     dhReductionPct: 0.06,
@@ -81,7 +83,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Mineral wool rolled out between and over the joists to reach 270 mm. The single most cost-effective measure in the stock. Cost per m² of loft floor.',
-    costPerM2: 35,
+    costPerM2: 18,
     epSavingPct: 0.12,
     gesSavingPct: 0.12,
     dhReductionPct: 0.08,
@@ -96,7 +98,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Insulation fitted at rafter level where the loft is a lived-in room, 150 to 250 mm in rigid boards. Cost per m² of sloping roof.',
-    costPerM2: 60,
+    costPerM2: 55,
     epSavingPct: 0.12,
     gesSavingPct: 0.12,
     dhReductionPct: 0.1,
@@ -111,7 +113,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Warm deck insulation above the structure under a new waterproof layer, 150 to 200 mm. Done from outside, no disruption inside. Strongly cuts summer overheating of the top floor. Cost per m² of roof.',
-    costPerM2: 95,
+    costPerM2: 110,
     epSavingPct: 0.15,
     gesSavingPct: 0.15,
     dhReductionPct: 0.1,
@@ -126,7 +128,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Light-coloured coating or reflective membrane that bounces solar radiation back instead of absorbing it. Effective against summer overheating, with no winter insulation gain. Cost per m² of roof.',
-    costPerM2: 40,
+    costPerM2: 28,
     epSavingPct: 0.02,
     gesSavingPct: 0.02,
     dhReductionPct: 0.2,
@@ -141,7 +143,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Sedum blanket on a light substrate. Retains rainwater, protects the waterproofing and cools the top floor in summer. Requires a structural check. Cost per m² of roof.',
-    costPerM2: 110,
+    costPerM2: 125,
     epSavingPct: 0.02,
     gesSavingPct: 0.02,
     dhReductionPct: 0.25,
@@ -158,7 +160,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Insulation fitted between the joists of a suspended timber ground floor, from below or by lifting boards. Removes draughts and the cold-floor feeling in older homes. Cost per m² of floor.',
-    costPerM2: 55,
+    costPerM2: 32,
     epSavingPct: 0.08,
     gesSavingPct: 0.08,
     dhReductionPct: 0.02,
@@ -175,7 +177,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'uPVC or timber frames with low-emissivity argon-filled double glazing and trickle vents. Ends the cold-window feeling and cuts street noise. Cost per m² of window.',
-    costPerM2: 550,
+    costPerM2: 450,
     epSavingPct: 0.12,
     gesSavingPct: 0.12,
     dhReductionPct: 0.05,
@@ -190,7 +192,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Swap of first-generation double glazing for modern low-emissivity argon units, with airtightness work around the frames. Cost per m² of window.',
-    costPerM2: 500,
+    costPerM2: 480,
     epSavingPct: 0.06,
     gesSavingPct: 0.06,
     dhReductionPct: 0.03,
@@ -205,7 +207,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Low-emissivity triple glazing on north and east facing walls. Reserved for cold regions and deep-retrofit projects. Cost per m² of window.',
-    costPerM2: 680,
+    costPerM2: 620,
     epSavingPct: 0.1,
     gesSavingPct: 0.1,
     dhReductionPct: 0.04,
@@ -222,7 +224,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'External venetian blinds, awnings or shutters fitted outside the glass. Block the sun before it heats the glazing: the most effective anti-overheating measure. Cost per m² of equipped window.',
-    costPerM2: 230,
+    costPerM2: 280,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.28,
@@ -237,7 +239,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Insulated roller shutters with motor and timer. Closed by day in summer they cut overheating; closed at night in winter they add thermal resistance. Cost per m² of equipped window.',
-    costPerM2: 190,
+    costPerM2: 240,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.22,
@@ -252,7 +254,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Horizontal canopy sized to block high summer sun and admit low winter sun. Maintenance-free, suited to offices and schools. Cost per m² of shaded window.',
-    costPerM2: 280,
+    costPerM2: 340,
     epSavingPct: 0.02,
     gesSavingPct: 0.02,
     dhReductionPct: 0.25,
@@ -267,7 +269,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Reflective adhesive films applied to south and west glazing. Quick and cheap, less effective than external shading and to be renewed every ten years or so. Cost per m² of treated glass.',
-    costPerM2: 55,
+    costPerM2: 65,
     epSavingPct: 0.01,
     gesSavingPct: 0.01,
     dhReductionPct: 0.15,
@@ -286,7 +288,7 @@ export const GESTURES_UK: RenovationGesture[] = [
       'Replacement of the boiler by an air source heat pump connected to the existing emitters. Cuts heating energy by two to three and takes the home off fossil fuels. Fixed part plus capacity pricing per kW installed.',
     // Capacity pricing: the engine computes fixedCost + kW x price per kW,
     // with capacity sized on the building (see scenarios.ts).
-    fixedCost: 10500,
+    fixedCost: 7500,
     epSavingPct: 0.5,
     gesSavingPct: 0.75,
     dhReductionPct: 0,
@@ -303,7 +305,7 @@ export const GESTURES_UK: RenovationGesture[] = [
       'Wall-mounted indoor units that heat in winter and cool in summer. A good replacement for panel or storage heaters. Fixed part per home plus capacity pricing per kW installed.',
     // Capacity pricing: the engine computes fixedCost + kW x price per kW,
     // with capacity sized on the building (see scenarios.ts).
-    fixedCost: 4000,
+    fixedCost: 5500,
     epSavingPct: 0.4,
     gesSavingPct: 0.7,
     dhReductionPct: 0.3,
@@ -318,7 +320,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Replacement of an old boiler by a modern condensing combi. A real but limited gain: the home stays on fossil gas. Fixed price, installation included.',
-    fixedCost: 2800,
+    fixedCost: 3200,
     epSavingPct: 0.12,
     gesSavingPct: 0.12,
     dhReductionPct: 0,
@@ -333,7 +335,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Replacement of old night storage heaters by high heat retention models with precise charge control. Improves comfort and cuts wasted heat, while staying electric. Fixed price for the home.',
-    fixedCost: 4000,
+    fixedCost: 4500,
     epSavingPct: 0.12,
     gesSavingPct: 0.1,
     dhReductionPct: 0,
@@ -348,7 +350,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Replacement of the plant room by a connection to a local heat network, where one passes nearby. Strong carbon savings when the network runs on waste heat or low-carbon sources. Fixed price with substation.',
-    fixedCost: 7500,
+    fixedCost: 8500,
     epSavingPct: 0.2,
     gesSavingPct: 0.5,
     dhReductionPct: 0,
@@ -363,7 +365,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Oversized radiators or fan convectors sized for a 45 °C flow temperature. The condition for a heat pump to perform well on an existing system. Fixed price for the home.',
-    fixedCost: 3200,
+    fixedCost: 3800,
     epSavingPct: 0.08,
     gesSavingPct: 0.08,
     dhReductionPct: 0,
@@ -378,7 +380,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Power flush of the heating circuit and insulation of pipes in unheated spaces. Small job, fast payback, a classic prerequisite before any boiler or heat pump swap. Fixed price.',
-    fixedCost: 450,
+    fixedCost: 520,
     epSavingPct: 0.04,
     gesSavingPct: 0.04,
     dhReductionPct: 0,
@@ -395,7 +397,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Hot water produced by a heat pump cylinder drawing on indoor or outdoor air. Uses two to three times less electricity than a standard immersion heater. Fixed price, installation included.',
-    fixedCost: 2600,
+    fixedCost: 2800,
     epSavingPct: 0.08,
     gesSavingPct: 0.1,
     dhReductionPct: 0,
@@ -410,7 +412,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Roof collectors feeding a twin-coil cylinder. Covers 40 to 60 % of annual hot water demand, with the existing system as backup. Fixed price, installation included.',
-    fixedCost: 4800,
+    fixedCost: 5200,
     epSavingPct: 0.06,
     gesSavingPct: 0.08,
     dhReductionPct: 0,
@@ -427,7 +429,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Ceiling fans in living rooms and bedrooms. Moving air improves the felt temperature by 2 to 3 °C without air conditioning. Fixed price for a home or an office floor.',
-    fixedCost: 500,
+    fixedCost: 550,
     epSavingPct: 0.02,
     gesSavingPct: 0.02,
     dhReductionPct: 0.2,
@@ -442,7 +444,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Forced ventilation driven at night to dump the heat stored in walls and floors. Effective on medium and heavy construction. Fixed price with fans and controls.',
-    fixedCost: 2200,
+    fixedCost: 2000,
     epSavingPct: 0.01,
     gesSavingPct: 0.01,
     dhReductionPct: 0.25,
@@ -459,7 +461,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Heat recovery on extracted air with filtered fresh air. The summer bypass lets the system over-ventilate at night during hot spells. Fixed price, installation included.',
-    fixedCost: 4200,
+    fixedCost: 6000,
     epSavingPct: 0.1,
     gesSavingPct: 0.1,
     dhReductionPct: 0.1,
@@ -474,7 +476,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Extract units and air inlets that modulate airflow with humidity and occupancy. Cuts ventilation heat loss without degrading air quality. Fixed price, installation included.',
-    fixedCost: 900,
+    fixedCost: 1100,
     epSavingPct: 0.06,
     gesSavingPct: 0.06,
     dhReductionPct: 0.02,
@@ -491,7 +493,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Solar array sized on daytime usage. Cuts electricity bought from the grid and associated emissions, with export paid under the Smart Export Guarantee. Cost per m² of installed panel.',
-    costPerM2: 230,
+    costPerM2: 280,
     epSavingPct: 0.07,
     gesSavingPct: 0.05,
     dhReductionPct: 0,
@@ -506,7 +508,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Additional panels on the free roof slopes, with the inverter resized. Cost per m² of installed panel.',
-    costPerM2: 210,
+    costPerM2: 250,
     epSavingPct: 0.04,
     gesSavingPct: 0.03,
     dhReductionPct: 0,
@@ -523,7 +525,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Smart thermostat, programmers and thermostatic radiator valves, room by room. Cheap measure with an immediate payback. Fixed price.',
-    fixedCost: 300,
+    fixedCost: 400,
     epSavingPct: 0.08,
     gesSavingPct: 0.08,
     dhReductionPct: 0,
@@ -538,7 +540,7 @@ export const GESTURES_UK: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Sealing of gaps around windows, doors, loft hatches, floorboards and letterboxes. Cheap, quick, and it makes every other measure work better. Fixed price.',
-    fixedCost: 250,
+    fixedCost: 280,
     epSavingPct: 0.05,
     gesSavingPct: 0.05,
     dhReductionPct: 0.02,

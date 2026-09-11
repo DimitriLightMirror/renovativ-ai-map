@@ -2,7 +2,9 @@
  * Renovation gesture base, United States pathway (usa branch).
  * Mode 'simple': macro gestures for the general public.
  * Mode 'detail': variants shown at audit level.
- * Indicative costs 2025, installed, US dollars.
+ * Indicative costs 2026, installed, US dollars (NYC metro labour).
+ * Envelope, windows, PV and heat pumps were retuned off 2026 NYC/US
+ * installer bands so they are no longer French euro amounts reused as dollars.
  * applicableWhen uses the shared DSL over Building paths.
  */
 
@@ -17,7 +19,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Dense-pack cellulose or fiberglass blown into empty wall cavities through small drilled holes, then patched. The standard retrofit for older wood-frame homes with uninsulated walls. Cost per square meter of wall.',
-    costPerM2: 18,
+    costPerM2: 32,
     epSavingPct: 0.14,
     gesSavingPct: 0.14,
     dhReductionPct: 0.02,
@@ -32,7 +34,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'One to two inches of rigid foam or mineral wool over the sheathing, under new siding. Cuts thermal bridging through the studs and refreshes the facade in the same project. Cost per square meter of wall.',
-    costPerM2: 105,
+    costPerM2: 220,
     epSavingPct: 0.18,
     gesSavingPct: 0.18,
     dhReductionPct: 0.05,
@@ -47,7 +49,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Vinyl or fiber-cement siding laminated to contoured foam, adding about R-4 over the studs during a residing project. A lighter complement to cavity insulation. Cost per square meter of wall.',
-    costPerM2: 55,
+    costPerM2: 90,
     epSavingPct: 0.05,
     gesSavingPct: 0.05,
     dhReductionPct: 0.02,
@@ -64,7 +66,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Blown cellulose or fiberglass over the attic floor to reach the IECC target for the climate zone. The cheapest and most cost-effective measure on most single-family homes. Cost per square meter of attic floor.',
-    costPerM2: 22,
+    costPerM2: 28,
     epSavingPct: 0.12,
     gesSavingPct: 0.12,
     dhReductionPct: 0.08,
@@ -79,7 +81,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Open or closed cell spray foam applied under the roof deck to bring the attic inside the thermal envelope. The right choice when ducts or air handlers sit in the attic. Cost per square meter of roof slope.',
-    costPerM2: 45,
+    costPerM2: 55,
     epSavingPct: 0.1,
     gesSavingPct: 0.1,
     dhReductionPct: 0.1,
@@ -94,7 +96,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Polyisocyanurate boards added above the deck during reroofing, under the new membrane. No disruption for occupants and a strong cut in top-floor overheating. Cost per square meter of roof.',
-    costPerM2: 70,
+    costPerM2: 110,
     epSavingPct: 0.13,
     gesSavingPct: 0.13,
     dhReductionPct: 0.08,
@@ -109,7 +111,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'White elastomeric coating that reflects solar radiation instead of absorbing it. Roof surface temperature can drop 50 to 90 degrees F in full sun, directly relieving the top floor. Cost per square meter of roof.',
-    costPerM2: 35,
+    costPerM2: 30,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.22,
@@ -124,7 +126,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Solar-reflective asphalt shingles combined with a radiant barrier under the roof deck. Lowers attic temperatures by up to 30 degrees F in hot climates. Cost per square meter of roof.',
-    costPerM2: 45,
+    costPerM2: 52,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.15,
@@ -141,7 +143,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Batts or spray foam on the floor deck above a vented crawl space or unconditioned basement, with air sealing of penetrations. Removes cold floors in winter. Cost per square meter of floor.',
-    costPerM2: 30,
+    costPerM2: 35,
     epSavingPct: 0.07,
     gesSavingPct: 0.07,
     dhReductionPct: 0.02,
@@ -158,7 +160,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'ENERGY STAR rated vinyl or fiberglass windows with low-e coating, argon fill and warm-edge spacers, selected for the climate zone. Ends cold glass discomfort and cuts outside noise. Cost per square meter of window.',
-    costPerM2: 650,
+    costPerM2: 850,
     epSavingPct: 0.1,
     gesSavingPct: 0.1,
     dhReductionPct: 0.06,
@@ -173,7 +175,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Replacement of first-generation double pane units with modern low-e argon glazing, with air sealing of the frame perimeter. Worthwhile when seals have failed or frames conduct heat. Cost per square meter of window.',
-    costPerM2: 550,
+    costPerM2: 720,
     epSavingPct: 0.05,
     gesSavingPct: 0.05,
     dhReductionPct: 0.03,
@@ -188,7 +190,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Interior or exterior storm panels with low-e glass fitted over existing single pane windows. A fraction of the cost of full replacement, well suited to historic homes. Cost per square meter of window.',
-    costPerM2: 180,
+    costPerM2: 220,
     epSavingPct: 0.04,
     gesSavingPct: 0.04,
     dhReductionPct: 0.03,
@@ -205,7 +207,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Tight-weave screens mounted outside sun-exposed windows. They block up to 90 percent of solar heat before it reaches the glass, the most effective single measure against overheating. Common practice in the Southwest. Cost per square meter of window.',
-    costPerM2: 90,
+    costPerM2: 110,
     epSavingPct: 0.03,
     gesSavingPct: 0.03,
     dhReductionPct: 0.25,
@@ -220,7 +222,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Reflective film applied to south and west glazing. Fast and affordable, less effective than exterior shading and typically renewed every ten to fifteen years. Cost per square meter of treated glass.',
-    costPerM2: 75,
+    costPerM2: 85,
     epSavingPct: 0.02,
     gesSavingPct: 0.02,
     dhReductionPct: 0.15,
@@ -235,7 +237,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Fabric awnings extended in summer to shade the glass and retracted in winter to admit low sun. A maintenance-light option for single-family homes. Cost per square meter of shaded window.',
-    costPerM2: 140,
+    costPerM2: 160,
     epSavingPct: 0.02,
     gesSavingPct: 0.02,
     dhReductionPct: 0.22,
@@ -254,7 +256,7 @@ export const GESTURES_US: RenovationGesture[] = [
       'Cold-climate rated ducted heat pump replacing the furnace and air conditioner. Cuts heating energy by half or more, ends on-site fossil fuel combustion and provides efficient cooling. Fixed part plus capacity pricing per kW installed.',
     // Capacity pricing: the engine computes fixedCost + kW x price per kW,
     // with capacity sized on the building (see scenarios.ts).
-    fixedCost: 12000,
+    fixedCost: 6000,
     epSavingPct: 0.45,
     gesSavingPct: 0.65,
     dhReductionPct: 0.1,
@@ -271,7 +273,7 @@ export const GESTURES_US: RenovationGesture[] = [
       'Wall-mounted indoor units that heat in winter and cool in summer, no ducts required. The right fit for homes with baseboard heat or window units. Fixed part plus capacity pricing per kW installed.',
     // Capacity pricing: the engine computes fixedCost + kW x price per kW,
     // with capacity sized on the building (see scenarios.ts).
-    fixedCost: 6500,
+    fixedCost: 4000,
     epSavingPct: 0.35,
     gesSavingPct: 0.55,
     dhReductionPct: 0.3,
@@ -288,7 +290,7 @@ export const GESTURES_US: RenovationGesture[] = [
       'Ground-source heat pump with a vertical or horizontal loop field. The highest-efficiency heating and cooling option, with a 30 percent federal tax credit under section 25D. Fixed part plus capacity pricing per kW installed.',
     // Capacity pricing: the engine computes fixedCost + kW x price per kW,
     // with capacity sized on the building (see scenarios.ts).
-    fixedCost: 30000,
+    fixedCost: 32000,
     epSavingPct: 0.5,
     gesSavingPct: 0.7,
     dhReductionPct: 0.1,
@@ -303,7 +305,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Replacement of an aging furnace with a 96 percent AFUE condensing model. A real but limited gain: the home stays on fossil gas and no federal credit applies. Installed cost.',
-    fixedCost: 5500,
+    fixedCost: 6500,
     epSavingPct: 0.1,
     gesSavingPct: 0.1,
     dhReductionPct: 0,
@@ -318,7 +320,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Mastic or aerosol sealing of duct joints plus insulation of runs in attics and crawl spaces. Leaky ducts waste 20 to 30 percent of conditioned air. A prerequisite before any heat pump conversion. Fixed cost.',
-    fixedCost: 1400,
+    fixedCost: 1800,
     epSavingPct: 0.08,
     gesSavingPct: 0.08,
     dhReductionPct: 0.02,
@@ -335,7 +337,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Hybrid water heater that draws heat from the surrounding air, using two to three times less electricity than a standard resistance tank. Qualifies for the 2 000 dollar 25C credit and HEEHRA rebates. Installed cost.',
-    fixedCost: 3000,
+    fixedCost: 3800,
     epSavingPct: 0.07,
     gesSavingPct: 0.08,
     dhReductionPct: 0,
@@ -350,7 +352,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Roof collectors and a twin-coil tank covering 50 to 70 percent of annual hot water needs, with the existing heater as backup. Eligible for the 30 percent 25D credit. Installed cost.',
-    fixedCost: 7000,
+    fixedCost: 8500,
     epSavingPct: 0.05,
     gesSavingPct: 0.06,
     dhReductionPct: 0,
@@ -367,7 +369,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'ENERGY STAR rated ceiling fans in living rooms and bedrooms. Moving air improves perceived comfort by 4 to 5 degrees F for a few watts, delaying or reducing air conditioning use. Installed cost for a typical home.',
-    fixedCost: 275,
+    fixedCost: 350,
     epSavingPct: 0.01,
     gesSavingPct: 0.01,
     dhReductionPct: 0.18,
@@ -399,7 +401,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Balanced supply and exhaust with a recovery core that transfers heat and, for an ERV, moisture between the streams. Essential for tight, well-sealed homes and a big cut in ventilation losses. Installed cost.',
-    fixedCost: 3200,
+    fixedCost: 4800,
     epSavingPct: 0.06,
     gesSavingPct: 0.06,
     dhReductionPct: 0.05,
@@ -416,7 +418,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Grid-tied photovoltaic array sized to daytime loads. Lowers purchased electricity and improves the home energy rating; the 30 percent 25D credit applies with no annual cap. Cost per square meter of panel.',
-    costPerM2: 320,
+    costPerM2: 520,
     epSavingPct: 0.06,
     gesSavingPct: 0.08,
     dhReductionPct: 0,
@@ -431,7 +433,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'detail',
     description:
       'Additional panels on the free roof faces, with inverter resizing. Builds on an existing array. Cost per square meter of panel.',
-    costPerM2: 280,
+    costPerM2: 450,
     epSavingPct: 0.03,
     gesSavingPct: 0.04,
     dhReductionPct: 0,
@@ -448,7 +450,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Learning thermostat with schedules and geofencing: setpoints relaxed at night and when the home is empty, remote control during heat alerts. ENERGY STAR certified models qualify for the 25C credit. Installed cost.',
-    fixedCost: 220,
+    fixedCost: 280,
     epSavingPct: 0.07,
     gesSavingPct: 0.07,
     dhReductionPct: 0.02,
@@ -463,7 +465,7 @@ export const GESTURES_US: RenovationGesture[] = [
     mode: 'simple',
     description:
       'Pressurization test to locate leaks, then sealing of attic penetrations, rim joists, window frames and outlets. Typical older homes lose a third of their heating energy to leakage. Installed cost.',
-    fixedCost: 1500,
+    fixedCost: 2200,
     epSavingPct: 0.08,
     gesSavingPct: 0.08,
     dhReductionPct: 0.04,

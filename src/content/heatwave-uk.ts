@@ -3,7 +3,9 @@
  * The `trigger` field uses the shared DSL over Building paths;
  * an empty string means the recommendation is always relevant.
  * indicativeCostEUR: indicative range for a typical home or office floor,
- * pounds sterling 2025 (field name kept from the shared contract).
+ * pounds sterling 2026 (field name kept from the shared contract).
+ * Roof, shading and MVHR bands were retuned off EST / Checkatrade quotes
+ * so they are no longer French euro ranges reused as pounds.
  */
 
 import type { HeatwaveRecommendation } from '../types';
@@ -17,7 +19,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'envelope.solarProtection=false',
     priority: 'essentiel',
     regulationRefs: ['ukhsa_heat_health_plan', 'approved_document_o'],
-    indicativeCostEUR: [600, 4000],
+    indicativeCostEUR: [800, 5000],
   },
   {
     id: 'ventilation_nocturne',
@@ -27,7 +29,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'systems.cooling=null',
     priority: 'essentiel',
     regulationRefs: ['ukhsa_heat_health_plan', 'approved_document_o'],
-    indicativeCostEUR: [0, 2500],
+    indicativeCostEUR: [0, 2000],
   },
   {
     id: 'brasseurs_air',
@@ -37,7 +39,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'systems.hasCeilingFans=false',
     priority: 'essentiel',
     regulationRefs: ['ukhsa_heat_health_plan'],
-    indicativeCostEUR: [200, 900],
+    indicativeCostEUR: [250, 1200],
   },
   {
     id: 'isolation_toiture',
@@ -47,7 +49,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'constructionYear<1975',
     priority: 'recommande',
     regulationRefs: ['part_l', 'ukhsa_heat_health_plan'],
-    indicativeCostEUR: [1500, 8000],
+    indicativeCostEUR: [400, 1500],
   },
   {
     id: 'cool_roof',
@@ -57,7 +59,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'envelope.roofType=terrasse',
     priority: 'recommande',
     regulationRefs: ['approved_document_o', 'ukhsa_heat_health_plan'],
-    indicativeCostEUR: [1200, 6500],
+    indicativeCostEUR: [800, 4000],
   },
   {
     id: 'toiture_vegetalisee',
@@ -67,7 +69,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'envelope.roofType=terrasse',
     priority: 'optionnel',
     regulationRefs: ['approved_document_o', 'ukhsa_heat_health_plan'],
-    indicativeCostEUR: [3500, 16000],
+    indicativeCostEUR: [4000, 18000],
   },
   {
     id: 'vegetation_cadueque',
@@ -77,7 +79,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'usage=residential_individual',
     priority: 'optionnel',
     regulationRefs: ['ukhsa_heat_health_plan'],
-    indicativeCostEUR: [400, 2500],
+    indicativeCostEUR: [500, 3000],
   },
   {
     id: 'films_solaires',
@@ -87,7 +89,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'envelope.solarProtection=false',
     priority: 'recommande',
     regulationRefs: ['ukhsa_heat_health_plan'],
-    indicativeCostEUR: [250, 1600],
+    indicativeCostEUR: [200, 1200],
   },
   {
     id: 'vmc_double_flux_bypass',
@@ -97,7 +99,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'systems.ventilation!=vmc_double_flux',
     priority: 'recommande',
     regulationRefs: ['approved_document_o', 'part_l'],
-    indicativeCostEUR: [2800, 5500],
+    indicativeCostEUR: [4000, 8000],
   },
   {
     id: 'reduction_apports_internes',
@@ -107,7 +109,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: '',
     priority: 'essentiel',
     regulationRefs: ['ukhsa_heat_health_plan'],
-    indicativeCostEUR: [0, 150],
+    indicativeCostEUR: [0, 100],
   },
   {
     id: 'pieces_fraiches',
@@ -117,7 +119,7 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'usage!=residential_individual',
     priority: 'recommande',
     regulationRefs: ['ukhsa_heat_health_plan'],
-    indicativeCostEUR: [400, 4000],
+    indicativeCostEUR: [500, 4000],
   },
   {
     id: 'rideaux_occultants',
@@ -127,6 +129,6 @@ export const HEATWAVE_RECS_UK: HeatwaveRecommendation[] = [
     trigger: 'envelope.solarProtection=false',
     priority: 'optionnel',
     regulationRefs: ['ukhsa_heat_health_plan'],
-    indicativeCostEUR: [80, 500],
+    indicativeCostEUR: [100, 600],
   },
 ];
