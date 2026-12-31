@@ -15,22 +15,34 @@ See also [docs/PRD.md](docs/PRD.md).
 
 ## NHS demonstrator scope and provenance
 
-- **Real building locations & footprints (ODbL):** the NHS view uses 33 real
-  OpenStreetMap building polygons inside hospital-campus boundaries (not schematic
-  offset points). `lat`/`lng` is a geometric interior point guaranteed to lie inside
-  the polygon. Building names come from OSM where tagged; addresses come from OSM
-  `addr:*` tags or an explicitly labelled Nominatim reverse geocode of that point.
-- **Interactive 3D satellite building view:** click a map footprint or **Open
-  interactive 3D model** to see its real extruded outline on aligned satellite ground
-  imagery (Esri World Imagery reference tiles) with real neighbouring OSM buildings.
+- **33 complete hospital complexes (OpenStreetMap geometry, ODbL):** all 33 watchlist
+  entries are real Greater London hospital estates bounded by OSM non-building
+  `amenity=hospital` / `healthcare=hospital` estate polygons (not schematic offset
+  points). Every building mass belonging to each complex — including OpenStreetMap
+  multipolygon building relations with inner courtyard rings — is extruded together.
+  Campus boundaries are assigned uniquely so neighbouring estates (notably
+  **Whittington Hospital**, 18 building masses, and **Highgate Mental Health Centre**,
+  10 building masses) never share or overlap building footprints. Polygons are snapped
+  and checked to have zero pairwise overlap; courtyard holes are preserved. Named
+  non-hospital commercial occupiers (banks, chain hotels, gyms) were removed.
+- **Whole-complex interactive 3D satellite view:** clicking a watchlist row flies the
+  map to the entire hospital complex boundary. Opening **3D view** (or clicking a
+  constituent footprint) renders **all constituent building masses** on Web-Mercator
+  aligned, unlit satellite ground imagery (Esri World Imagery reference tiles) with
+  no grey context cubes overlapping the hospital masses. Surroundings outside the
+  target complex are optional thin wireframe outlines only. A wing selector lists
+  “Whole hospital complex” plus every constituent mass; selecting a wing dims the
+  others and switches the metric label from complex peak to wing-estimated peak.
   Animate Heat, Humidity, Solar and Airflow layers; change solar hour, pause,
-  auto-rotate, switch ground/context layers and test mitigation effects on modelled
-  temperature/RH calculations. A link opens the exact point on Google Maps satellite.
-- **Blender handoff:** download a `.glb` model or a self-contained Blender `.py`
-  script using local metric coordinates (1 unit = 1 m) and custom `osm_way_id` /
-  risk properties. Google Maps proprietary 3D meshes are **not** extracted or
-  embedded: Blender-OSM and this exporter use OpenStreetMap geometry. Run Blender-OSM
-  for the surrounding bounding box if you want a larger editable city context.
+  auto-rotate, switch ground and toggle surrounding outlines and test mitigation
+  effects on modelled temperature/RH calculations.
+- **Whole-complex Blender / GLB handoff:** **Download complex GLB (.glb)** and
+  **Download Blender complex (.py)** export **all constituent building masses of the
+  complex only** (never context blocks) with courtyard holes tessellated, local metric
+  coordinates (1 unit = 1 m) and custom `hospital_complex_id` and risk properties.
+  Google Maps proprietary 3D meshes are **not** scraped or embedded: Blender-OSM and
+  this exporter use OpenStreetMap geometry. Run Blender-OSM for the surrounding
+  bounding box if you want an additional editable city context.
 - **Area A — Operations:** prioritised London watchlist, satellite-enhanced vs
   baseline toggle, configurable temperature/RH screening triggers, 24/48/72h modelled
   indoor temperature and RH traces, predictive uncertainty and operational actions.
@@ -44,25 +56,32 @@ See also [docs/PRD.md](docs/PRD.md).
   gate, work-package R&D shares, UK BACS and majority-UK R&D/testing constraints, UK
   benefit, background/foreground IP and non-duplication of EU GA 101070617.
 
-**Important:** real London geography, named hospital campuses as approximate public
-landmarks and optional London EPC context points are separated from envelope/climate assumptions on the 33 real OSM
-footprints, modelled EO/LST values, modelled forecasts and synthetic ablation
-benchmarks. Hospital names do **not** imply NHS Trust participation or endorsement.
-Default temperature/RH triggers are user-set demonstration screening values, not
-clinical guidance. See the in-app **Method & honesty** dialog.
+**Important:** real London geography and OpenStreetMap footprints are separated from
+envelope/climate assumptions, modelled EO/LST values, modelled forecasts and synthetic
+ablation benchmarks. Building heights without OSM `height`/`building:levels` tags are
+explicitly marked estimated. Hospital names do **not** imply NHS Trust participation
+or endorsement. Default temperature/RH triggers are user-set demonstration screening
+values, not clinical guidance. Esri imagery is used as a visual reference — production
+deployment licensing must be confirmed. See the in-app **Method & honesty** dialog.
 
 ## Verifier
 
 Acceptance criteria and browser verification scripts live under `verifier/` (versioned
-criteria in `verifier/v3/`, timestamped run logs in `verifier/runs/`). After changing
+criteria in `verifier/v4/`, timestamped run logs in `verifier/runs/`). After changing
 files, re-run `npm ci`, `npm run typecheck`, `npm run build` and
-`xvfb-run -a python3 verifier/v3/run_browser.py` (requires Playwright and `/usr/bin/chromium`).
-The verifier covers typecheck/build, core workflows, downloads, modal Escape handling,
-country/NHS navigation, desktop/mobile overflow, WebGL 3D controls, valid GLB and Blender-script execution in `/usr/local/bin/3dpy`, and console/HTTP error gates (headless WebGL environments require Xvfb + `headless=False`).
+`xvfb-run -a -s '-screen 0 1600x1050x24' python3 verifier/v4/run_browser.py` (requires
+Playwright and Chromium; WebGL needs Xvfb + `headless=False`).
+
+The verifier checks all 33 datasets for polygon validity and zero pairwise overlap,
+renders Whittington (18 masses) and Highgate Mental Health Centre (10 masses) in WebGL,
+checks wing selection, complex GLB and Blender `.py` exports (including running the
+Blender script in `/usr/local/bin/3dpy` and importing the GLB back into Blender to
+count mesh objects), modal close methods, Escape, backdrop, country-map round trip,
+mobile overflow and console/page/HTTP error gates.
 
 ## Stack
 
-React 18 · TypeScript · Vite · Leaflet · static hosting on GitHub Pages.
+React 18 · TypeScript · Vite · Leaflet · Three.js (runtime r128 scripts) · GitHub Pages.
 
 ## Scripts
 
