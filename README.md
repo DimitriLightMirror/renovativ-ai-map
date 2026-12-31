@@ -15,6 +15,22 @@ See also [docs/PRD.md](docs/PRD.md).
 
 ## NHS demonstrator scope and provenance
 
+- **Real building locations & footprints (ODbL):** the NHS view uses 33 real
+  OpenStreetMap building polygons inside hospital-campus boundaries (not schematic
+  offset points). `lat`/`lng` is a geometric interior point guaranteed to lie inside
+  the polygon. Building names come from OSM where tagged; addresses come from OSM
+  `addr:*` tags or an explicitly labelled Nominatim reverse geocode of that point.
+- **Interactive 3D satellite building view:** click a map footprint or **Open
+  interactive 3D model** to see its real extruded outline on aligned satellite ground
+  imagery (Esri World Imagery reference tiles) with real neighbouring OSM buildings.
+  Animate Heat, Humidity, Solar and Airflow layers; change solar hour, pause,
+  auto-rotate, switch ground/context layers and test mitigation effects on modelled
+  temperature/RH calculations. A link opens the exact point on Google Maps satellite.
+- **Blender handoff:** download a `.glb` model or a self-contained Blender `.py`
+  script using local metric coordinates (1 unit = 1 m) and custom `osm_way_id` /
+  risk properties. Google Maps proprietary 3D meshes are **not** extracted or
+  embedded: Blender-OSM and this exporter use OpenStreetMap geometry. Run Blender-OSM
+  for the surrounding bounding box if you want a larger editable city context.
 - **Area A — Operations:** prioritised London watchlist, satellite-enhanced vs
   baseline toggle, configurable temperature/RH screening triggers, 24/48/72h modelled
   indoor temperature and RH traces, predictive uncertainty and operational actions.
@@ -29,8 +45,8 @@ See also [docs/PRD.md](docs/PRD.md).
   benefit, background/foreground IP and non-duplication of EU GA 101070617.
 
 **Important:** real London geography, named hospital campuses as approximate public
-landmarks and optional London EPC context points are separated from the 36 modelled
-building archetypes, modelled EO/LST values, modelled forecasts and synthetic ablation
+landmarks and optional London EPC context points are separated from envelope/climate assumptions on the 33 real OSM
+footprints, modelled EO/LST values, modelled forecasts and synthetic ablation
 benchmarks. Hospital names do **not** imply NHS Trust participation or endorsement.
 Default temperature/RH triggers are user-set demonstration screening values, not
 clinical guidance. See the in-app **Method & honesty** dialog.
@@ -38,11 +54,11 @@ clinical guidance. See the in-app **Method & honesty** dialog.
 ## Verifier
 
 Acceptance criteria and browser verification scripts live under `verifier/` (versioned
-criteria in `verifier/v2/`, timestamped run logs in `verifier/runs/`). After changing
+criteria in `verifier/v3/`, timestamped run logs in `verifier/runs/`). After changing
 files, re-run `npm ci`, `npm run typecheck`, `npm run build` and
-`python3 verifier/v2/run_browser.py` (requires Playwright and `/usr/bin/chromium`).
+`xvfb-run -a python3 verifier/v3/run_browser.py` (requires Playwright and `/usr/bin/chromium`).
 The verifier covers typecheck/build, core workflows, downloads, modal Escape handling,
-country/NHS navigation, and desktop/mobile overflow and console/HTTP error gates.
+country/NHS navigation, desktop/mobile overflow, WebGL 3D controls, valid GLB and Blender-script execution in `/usr/local/bin/3dpy`, and console/HTTP error gates (headless WebGL environments require Xvfb + `headless=False`).
 
 ## Stack
 
