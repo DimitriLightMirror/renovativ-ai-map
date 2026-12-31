@@ -1,12 +1,46 @@
-# Renovativ AI Map
+# SOLSTICE · NHS Heat & Humidity Risk (Renovativ AI Map)
 
-Public interactive map of real building stocks: energy certificates (DPE, EPC,
-HERS, Energielabel, Energimærke, CPE), costed renovation scenarios and heatwave
-readiness at building scale.
+Default experience: **SOLSTICE**, a dark-themed decision-support demonstrator for
+**LightMirror — UAB Saulės šildymo architektūra** and **Renovativ**, built around
+ITT `itt_2959` / UKSAC26_0080 (*Satellite-Enabled Heat and Humidity Risk Management
+for NHS Estates*).
 
 Live site: https://dimitrilightmirror.github.io/renovativ-ai-map/
 
-See also [docs/PRD.md](docs/PRD.md).
+The original multi-country building-stock explorer (DPE, EPC, HERS, Energielabel,
+Energimærke, CPE and renovation scenarios) remains available from **Renovativ stock
+map** in the top-right header. See also [docs/PRD.md](docs/PRD.md).
+
+## NHS demonstrator scope and provenance
+
+- **Area A — Operations:** prioritised London watchlist, satellite-enhanced vs
+  baseline toggle, configurable temperature/RH screening triggers, 24/48/72h modelled
+  indoor temperature and RH traces, predictive uncertainty and operational actions.
+- **Area B — Investment:** mitigation-priority layer and per-site scenario testing
+  (external shading, secure night purge, canopy/cool surfaces, targeted cooling/RH
+  control, and a clearly labelled **LightMirror reflective-daylighting R&D hypothesis**).
+- **Satellite value:** with/without-satellite ablation layout, spatial-resolution and
+  revisit rationale, cloud-gap handling, missing indoor data regimes and falsifiable
+  R&D uncertainty tests.
+- **Delivery & UK:** 18 Jan–30 Sep 2027 continuous programme, 31 Mar 2027 interim PoC
+  gate, work-package R&D shares, UK BACS and majority-UK R&D/testing constraints, UK
+  benefit, background/foreground IP and non-duplication of EU GA 101070617.
+
+**Important:** real London geography, named hospital campuses as approximate public
+landmarks and optional London EPC context points are separated from the 36 modelled
+building archetypes, modelled EO/LST values, modelled forecasts and synthetic ablation
+benchmarks. Hospital names do **not** imply NHS Trust participation or endorsement.
+Default temperature/RH triggers are user-set demonstration screening values, not
+clinical guidance. See the in-app **Method & honesty** dialog.
+
+## Verifier
+
+Acceptance criteria and browser verification scripts live under `verifier/` (versioned
+criteria in `verifier/v1/`, timestamped run logs in `verifier/runs/`). After changing
+files, re-run `npm ci`, `npm run typecheck`, `npm run build` and
+`python3 verifier/v1/run_browser.py` (requires Playwright and `/usr/bin/chromium`).
+The verifier covers typecheck/build, core workflows, downloads, modal Escape handling,
+legacy-map navigation, and desktop/mobile overflow and console/HTTP error gates.
 
 ## Stack
 
@@ -41,12 +75,12 @@ France pipeline notes:
 
 1. BDNB geometry (Lambert-93 → WGS84), DPE, Fichiers Fonciers, BAN address.
 2. **Menton (INSEE 06083) imported exhaustively** (incl. 47 Avenue de Sospel);
-   other communes capped at 12 000 buildings, DPE-first.
+   other communes capped at 12 000 buildings, DPE-first.
 3. Summer comfort (`dh2025/2050/2100`) is **modelled**, not measured in this export.
 
 Denmark: default bbox is central Copenhagen. National tiling is supported via
-`EMO_BBOX` but EMOData enforces ~0.60 deg² per request (auto-tiled). Do not
-ship multi‑million-label `dk.json` to GitHub Pages as a single file.
+`EMO_BBOX` but EMOData enforces ~0.60 deg² per request (auto-tiled). Do not
+ship multi-million-label `dk.json` to GitHub Pages as a single file.
 
 Energy bills and renovation savings use **fuel-aware local tariffs** (district
 heat vs electricity, etc.). Field `annualEnergyCostEur` is in the region’s
