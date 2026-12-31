@@ -1,3 +1,5 @@
+import { OSM_NHS_SITES } from './nhsOsmBuildings';
+
 export type ScenarioId = 'heatwave' | 'humid' | 'future';
 export type NhsLayer = 'risk' | 'humidity' | 'thermal' | 'mitigation';
 export type NhsView = 'operations' | 'investment' | 'evidence' | 'delivery';
@@ -24,6 +26,20 @@ export interface NhsSite {
   bmsCoverage: 'Full' | 'Partial' | 'None';
   vulnerabilityWeight: number; // acuity / clinical criticality proxy for prioritisation
   sensitivity: number;
+  osmId: string;
+  osmType: string;
+  hospitalContext: string;
+  osmName: string;
+  addressSource: string;
+  footprintAreaM2: number;
+  polygon: [number, number][];
+  levels: number;
+  levelsSource: string;
+  heightM: number;
+  heightSource: string;
+  buildingTag: string;
+  footprintSource: string;
+  neighbors: { osmId: string; polygon: [number, number][]; heightM: number }[];
 }
 
 export interface ForecastOptions {
@@ -74,67 +90,8 @@ export interface MitigationOption {
   detail: string;
 }
 
-interface CampusSeed {
-  campus: string;
-  postcodeArea: string;
-  lat: number;
-  lng: number;
-  blocks: [string, string, number][]; // label, archetype, year
-}
-
-const CAMPUSES: CampusSeed[] = [
-  { campus: 'St Thomas’ campus', postcodeArea: 'SE1', lat: 51.4988, lng: -0.1184, blocks: [['Riverside inpatient tower', 'Acute inpatient', 1975], ['North wing wards', 'Older ward pavilion', 1928], ['Imaging & diagnostics block', 'Diagnostics / imaging', 1998]] },
-  { campus: 'Guy’s campus', postcodeArea: 'SE1', lat: 51.5026, lng: -0.0878, blocks: [['Southwark tower wards', 'High-rise ward tower', 1974], ['Outpatients & therapy centre', 'Outpatient / clinic', 2010], ['Critical care extension', 'Critical care', 2018]] },
-  { campus: 'King’s College campus', postcodeArea: 'SE5', lat: 51.4689, lng: -0.0975, blocks: [['Helen Browning wing', 'Acute inpatient', 1999], ['South block wards', 'Older ward pavilion', 1962], ['Medical block', 'Diagnostics / imaging', 1988]] },
-  { campus: 'Bloomsbury campus', postcodeArea: 'WC1N', lat: 51.5255, lng: -0.1357, blocks: [['Central inpatient tower', 'High-rise ward tower', 1976], ['Eastman-linked clinic wing', 'Outpatient / clinic', 1992], ['Maternity & women’s block', 'Acute inpatient', 2008]] },
-  { campus: 'Paddington campus', postcodeArea: 'W2', lat: 51.5174, lng: -0.1738, blocks: [['Victorian ward pavilion', 'Older ward pavilion', 1854], ['QEQM inpatient wing', 'Acute inpatient', 2008], ['Diagnostic imaging centre', 'Diagnostics / imaging', 1995]] },
-  { campus: 'Hammersmith campus', postcodeArea: 'W12', lat: 51.4996, lng: -0.2358, blocks: [['East wards block', 'Older ward pavilion', 1930], ['Modern inpatient wing', 'Acute inpatient', 2012], ['Surgery & imaging block', 'Diagnostics / imaging', 1984]] },
-  { campus: 'Whitechapel campus', postcodeArea: 'E1', lat: 51.5176, lng: -0.0595, blocks: [['Alexandra Wing', 'Acute inpatient', 1986], ['Barts Heart-linked block', 'Critical care', 2015], ['Old ward pavilion', 'Older ward pavilion', 1935]] },
-  { campus: 'Homerton campus', postcodeArea: 'E9', lat: 51.5495, lng: -0.0426, blocks: [['Main ward block', 'Acute inpatient', 1993], ['Maternity unit', 'Acute inpatient', 1985], ['Therapies & outpatient wing', 'Outpatient / clinic', 2005]] },
-  { campus: 'Islington campus', postcodeArea: 'N19', lat: 51.5655, lng: -0.1386, blocks: [['North inpatient block', 'High-rise ward tower', 1970], ['Older cottage wards', 'Older ward pavilion', 1925], ['Diagnostic & outpatient centre', 'Outpatient / clinic', 2001]] },
-  { campus: 'Tooting campus', postcodeArea: 'SW17', lat: 51.4267, lng: -0.1735, blocks: [['Lanesborough wing', 'High-rise ward tower', 1988], ['St James’ wing wards', 'Acute inpatient', 1976], ['Medical & surgical therapies', 'Outpatient / clinic', 1997]] },
-  { campus: 'Croydon campus', postcodeArea: 'CR7', lat: 51.3755, lng: -0.1018, blocks: [['Main tower wards', 'High-rise ward tower', 1968], ['Outpatient & surgical centre', 'Outpatient / clinic', 2012], ['Older medical wards', 'Older ward pavilion', 1952]] },
-  { campus: 'North Middlesex campus', postcodeArea: 'N18', lat: 51.5944, lng: -0.0787, blocks: [['North London inpatient block', 'Acute inpatient', 1997], ['Diagnostic & therapy wing', 'Diagnostics / imaging', 2011], ['Older general wards', 'Older ward pavilion', 1968]] },
-];
-
-const OFFSETS: [number, number][] = [[0, 0], [0.0017, 0.0021], [-0.0015, 0.0018]];
-
-function noise(seed: number): number {
-  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
-  return x - Math.floor(x);
-}
-
-export const NHS_SITES: NhsSite[] = CAMPUSES.flatMap((c, ci) =>
-  c.blocks.map(([block, archetype, yearBuilt], bi): NhsSite => {
-    const seed = ci * 17 + bi * 7 + 11;
-    const n = (offset: number) => noise(seed + offset);
-    const older = yearBuilt < 1970;
-    const heavySolar = archetype.includes('ward') || archetype === 'Outpatient / clinic';
-    return {
-      id: `nhs-${String(ci + 1).padStart(2, '0')}-${bi + 1}`,
-      campus: c.campus,
-      contextLabel: `London hospital campus context · ${c.postcodeArea}`,
-      block,
-      archetype,
-      postcodeArea: c.postcodeArea,
-      lat: c.lat + OFFSETS[bi][0],
-      lng: c.lng + OFFSETS[bi][1],
-      yearBuilt,
-      floorAreaM2: Math.round(3200 + n(1) * 10500),
-      glazingRatio: Number((0.24 + n(2) * (archetype === 'Outpatient / clinic' ? 0.38 : 0.24)).toFixed(2)),
-      insulationScore: Number(((older ? 0.18 : 0.38) + n(3) * 0.4).toFixed(2)),
-      solarProtection: n(4) > (older ? 0.62 : 0.35),
-      cooling: archetype === 'Critical care' ? 'Central' : n(5) > 0.7 ? 'Partial' : 'None',
-      ventilation: n(6) > 0.45 ? 'Mechanical / mixed-mode' : 'Natural ventilation',
-      treeCanopyPct: Math.round(6 + n(7) * 24),
-      roofAlbedo: Number((0.16 + n(8) * 0.28).toFixed(2)),
-      lstAnomalyC: Number((1.4 + n(9) * 5.8 - (c.blocks[bi][0].includes('Older') ? 0.2 : 0)).toFixed(1)),
-      bmsCoverage: n(10) > 0.68 ? 'Full' : n(11) > 0.42 ? 'Partial' : 'None',
-      vulnerabilityWeight: Number(((archetype === 'Critical care' ? 1.25 : 1) + (heavySolar ? 0.06 : 0)).toFixed(2)),
-      sensitivity: Number((0.72 + (1 - (older ? 0.18 : 0.38)) * 0.18 + (heavySolar ? 0.1 : 0) - (c.blocks[bi][0].includes('Mechanical') ? 0.05 : 0) + n(12) * 0.2).toFixed(2)),
-    };
-  }),
-);
+// Real OSM footprints replace the earlier schematic offset points.
+export const NHS_SITES: NhsSite[] = OSM_NHS_SITES;
 
 export const MITIGATIONS: MitigationOption[] = [
   {

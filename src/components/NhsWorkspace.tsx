@@ -11,6 +11,8 @@ import {
   riskBand,
 } from '../data/nhsDemo';
 import NhsMap from './NhsMap';
+import Building3DModal from './Building3DModal';
+import '../styles/building3d.css';
 import ForecastChart from './ForecastChart';
 
 interface Props {
@@ -95,6 +97,7 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
   const [mitigationBySite, setMitigationBySite] = useState<Record<string, string | null>>({});
   const [milestonesIndex, setMilestonesIndex] = useState(1);
   const [methodOpen, setMethodOpen] = useState(false);
+  const [threeOpen, setThreeOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -234,6 +237,7 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
         forecasts={forecasts}
         selectedId={selectedId}
         onSelect={(s) => handleSelect(s, false)}
+        onOpen3D={(s) => { setSelectedId(s.id); setThreeOpen(true); }}
         layer={layer}
         satelliteOn={satelliteOn}
         cloudCover={cloudCover}
@@ -267,16 +271,26 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
       <aside className="site-panel" aria-label="Selected site decision brief">
         <div className="site-panel__top">
           <div>
-            <span className="eyebrow">SITE DECISION BRIEF · MODELLED</span>
-            <h2>{selectedSite.campus}</h2>
-            <p className="muted">{selectedSite.block} · {selectedSite.postcodeArea}</p>
+            <span className="eyebrow">REAL OSM BUILDING · MODELLED RISK</span>
+            <h2>{selectedSite.block}</h2>
+            <p className="muted">{selectedSite.contextLabel}</p>
+            <p className="site-osm-sub">{selectedSite.campus} · OSM way {selectedSite.osmId} · {selectedSite.lat.toFixed(5)}, {selectedSite.lng.toFixed(5)}</p>
           </div>
-          <button type="button" className="icon-btn" aria-label="Close site panel" onClick={() => setSelectedId(null)}>×</button>
+          <div className="site-panel-actions">
+            <button type="button" className="b3d-btn b3d-btn--accent" aria-label="Open interactive 3D model" onClick={() => setThreeOpen(true)}>3D view</button>
+            <button type="button" className="icon-btn" aria-label="Close site panel" onClick={() => setSelectedId(null)}>×</button>
+          </div>
         </div>
         <div className="site-badges">
           <span className="band-pill" style={{ color: band.color, borderColor: band.color }}>{band.label} · {selectedForecast.riskScore}/100</span>
           <span className="data-pill">Indoor feed: {selectedSite.bmsCoverage}</span>
         </div>
+        <button type="button" className="open-3d-card" onClick={() => setThreeOpen(true)}>
+          <span>3D satellite reconstruction</span>
+          <strong>View {selectedSite.block} on its real satellite roof</strong>
+          <small>Orbit in 3D · animate heat, humidity, solar &amp; airflow · export to Blender</small>
+        </button>
+
         <div className="site-tabs" role="tablist" aria-label="Site brief sections">
           {([['actions', 'Decision brief'], ['mitigation', 'Mitigations'], ['data', 'Evidence & data']] as const).map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={detailTab === id} className={detailTab === id ? 'is-active' : ''} onClick={() => setDetailTab(id)}>{label}</button>
@@ -346,7 +360,7 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
             <table className="mini-table">
               <tbody>
                 <tr><th>Geography</th><td>{selectedSite.contextLabel} (public campus context)</td></tr>
-                <tr><th>Envelope archetype</th><td>{selectedSite.archetype} · built {selectedSite.yearBuilt} · {selectedSite.floorAreaM2.toLocaleString('en-GB')} m²</td></tr>
+                <tr><th>Real footprint</th><td>{selectedSite.footprintAreaM2.toLocaleString('en-GB')} m² · {selectedSite.heightM} m ({selectedSite.heightSource}) · {selectedSite.levels} storeys</td></tr><tr><th>Address basis</th><td>{selectedSite.addressSource}</td></tr><tr><th>OSM source</th><td>{selectedSite.footprintSource} · <a href={`https://www.openstreetmap.org/way/${selectedSite.osmId}`} target="_blank" rel="noreferrer">Open map record</a></td></tr>
                 <tr><th>Surface / EO inputs</th><td>{satelliteOn ? `Modelled LST anomaly +${selectedSite.lstAnomalyC}°C, roof albedo ${selectedSite.roofAlbedo}, canopy ${selectedSite.treeCanopyPct}%` : 'Excluded by satellite toggle'}</td></tr>
                 <tr><th>Indoor data regime</th><td>{selectedSite.bmsCoverage} synthetic availability — maps to Trust summer 2026 data variability</td></tr>
                 <tr><th>Thermal satellite effect</th><td>{satelliteOn ? `${selectedForecast.lstContributionC >= 0 ? '+' : ''}${selectedForecast.lstContributionC}°C modelled contribution relative to background` : 'No satellite contribution in baseline run'}</td></tr>
@@ -527,8 +541,8 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
               <p>{view === 'operations' ? 'Prioritise inspection, temporary sensing, shading and escalation ahead of indoor temperature and humidity triggers.' : 'Rank building archetypes by modelled exceedance burden, then test passive, nature-based, plant and LightMirror R&D options.'}</p>
             </div>
             <div className="portfolio-kpis">
-              <div><span>High/critical sites</span><strong>{kpis.high}<small> / 36</small></strong></div>
-              <div><span>Above RH trigger</span><strong>{kpis.humidity}<small> / 36</small></strong></div>
+              <div><span>High/critical sites</span><strong>{kpis.high}<small> / {NHS_SITES.length}</small></strong></div>
+              <div><span>Above RH trigger</span><strong>{kpis.humidity}<small> / {NHS_SITES.length}</small></strong></div>
               <div><span>Portfolio peak</span><strong>{kpis.peak}°C</strong></div>
               <div><span>Exceedance load</span><strong>{kpis.dh}<small> K·h</small></strong></div>
             </div>
@@ -549,14 +563,14 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
                 return (
                   <button key={s.id} type="button" className={`priority-row ${s.id === selectedId ? 'is-selected' : ''}`} onClick={() => handleSelect(s, true)}>
                     <span className="priority-rank">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="priority-main"><strong>{s.campus}</strong><small>{s.block}</small><span className="priority-meta">{s.bmsCoverage} indoor data · {f.hoursAboveTemp}h above T°</span></span>
+                    <span className="priority-main"><strong>{s.campus}</strong><small>{s.block}</small><span className="priority-meta" title={s.contextLabel}>{s.contextLabel} · {s.bmsCoverage} indoor</span></span>
                     <span className="priority-score"><b style={{ color: band.color }}>{view === 'investment' ? `${f.degreeHours}` : f.riskScore}</b><small>{view === 'investment' ? 'K·h' : f.peakTemp.toFixed(1) + '°C'}</small></span>
                   </button>
                 );
               })}
               {sortedSites.length === 0 && <p className="empty-state">No modelled sites match this filter. Clear search or select “All sites”.</p>}
             </div>
-            <p className="panel-footnote">36 modelled building scenarios across 12 London hospital campus locations. Hospital names provide geographic context only; not a list of participating Trusts.</p>
+            <p className="panel-footnote">{NHS_SITES.length} real OpenStreetMap building footprints around {new Set(NHS_SITES.map((s) => s.hospitalContext)).size} London hospital campuses. Names/addresses are OSM/Nominatim-derived; hospital context does not imply Trust participation.</p>
           </aside>
 
           <div className="map-with-reopen">
@@ -572,12 +586,25 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
         </main>
       )}
 
+      {threeOpen && selectedSite && (
+        <Building3DModal
+          site={selectedSite}
+          scenario={scenario}
+          satelliteOn={satelliteOn}
+          horizonHours={horizonHours}
+          tempThreshold={tempThreshold}
+          rhThreshold={rhThreshold}
+          initialMitigationId={activeMitigationId}
+          onClose={() => setThreeOpen(false)}
+        />
+      )}
+
       {methodOpen && (
         <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setMethodOpen(false); }}>
           <div className="method-modal" role="dialog" aria-modal="true" aria-labelledby="method-title">
             <div className="method-modal__head"><h2 id="method-title">Method, provenance &amp; scope honesty</h2><button type="button" className="icon-btn" aria-label="Close method notice" onClick={() => setMethodOpen(false)}>×</button></div>
-            <p><strong>What is real:</strong> London geography, hospital campus names as approximate public landmarks, and the optional background layer derived from London EPC/address records bundled with Renovativ. Named hospitals are not confirmed participating NHS Trusts.</p>
-            <p><strong>What is modelled:</strong> All 36 NHS building blocks, envelope parameters, BMS completeness, modelled land-surface-temperature anomalies, cloud masks, 24–72h indoor temperature/RH traces and mitigation effects. This page is a demonstrator for the proposed R&amp;D method, not an operational forecasting service.</p>
+            <p><strong>What is real:</strong> all {NHS_SITES.length} NHS footprints are real OpenStreetMap building polygons at their true coordinates, centred on the polygon centroid. Building names come from OSM where tagged; addresses come from OSM addr tags or an explicitly labelled Nominatim reverse geocode of the footprint centroid. Named hospitals are context, not confirmed participating Trusts.</p>
+            <p><strong>What is modelled:</strong> Envelope insulation, glazing, ventilation and BMS completeness assumptions (where OSM tags do not exist), heights marked estimated, land-surface-temperature anomalies, cloud masks, 24–72h indoor temperature/RH traces and mitigation effects. Heights not tagged in OSM are estimated from levels; 3D visual particles illustrate model drivers rather than CFD. This page is a demonstrator for the proposed R&amp;D method, not an operational forecasting service.</p>
             <p><strong>Thresholds:</strong> 28°C and 56% RH defaults are user-adjustable screening triggers for demonstrating prioritisation. They are not stated as universal NHS clinical limits and must be agreed with estates, clinical and infection-prevention teams, informed by relevant CIBSE/healthcare guidance.</p>
             <p><strong>Why satellite R&amp;D matters:</strong> external land-surface temperature is not indoor air temperature. The funded research must test downscaling, cloud-gap handling, latent humidity coupling and cross-estate transfer under controlled comparisons against weather- and BMS-only baselines.</p>
             <div className="modal-actions"><button type="button" className="btn-accent" onClick={() => setMethodOpen(false)}>Understood — return to demonstrator</button></div>
