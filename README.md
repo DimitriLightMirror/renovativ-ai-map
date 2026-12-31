@@ -1,15 +1,17 @@
-# SOLSTICE · NHS Heat & Humidity Risk (Renovativ AI Map)
+# Renovativ AI Map · with NHS Heat & Humidity Risk tab
 
-Default experience: **SOLSTICE**, a dark-themed decision-support demonstrator for
-**LightMirror — UAB Saulės šildymo architektūra** and **Renovativ**, built around
-ITT `itt_2959` / UKSAC26_0080 (*Satellite-Enabled Heat and Humidity Risk Management
-for NHS Estates*).
+The default experience remains the original **Renovativ AI Map** multi-country
+building-stock explorer (DPE, EPC, HERS, Energielabel, Energimærke, CPE and renovation
+scenarios). **NHS Heat & Humidity Risk** is an additional tab inside the header's
+country selector, directly next to the country buttons. **Back to country maps** in
+the NHS view returns to the unchanged country selector.
+
+The NHS tab is a dark-themed demonstrator for **LightMirror — UAB Saulės šildymo
+architektūra** and **Renovativ**, built around ITT `itt_2959` / UKSAC26_0080.
 
 Live site: https://dimitrilightmirror.github.io/renovativ-ai-map/
 
-The original multi-country building-stock explorer (DPE, EPC, HERS, Energielabel,
-Energimærke, CPE and renovation scenarios) remains available from **Renovativ stock
-map** in the top-right header. See also [docs/PRD.md](docs/PRD.md).
+See also [docs/PRD.md](docs/PRD.md).
 
 ## NHS demonstrator scope and provenance
 
@@ -36,11 +38,11 @@ clinical guidance. See the in-app **Method & honesty** dialog.
 ## Verifier
 
 Acceptance criteria and browser verification scripts live under `verifier/` (versioned
-criteria in `verifier/v1/`, timestamped run logs in `verifier/runs/`). After changing
+criteria in `verifier/v2/`, timestamped run logs in `verifier/runs/`). After changing
 files, re-run `npm ci`, `npm run typecheck`, `npm run build` and
-`python3 verifier/v1/run_browser.py` (requires Playwright and `/usr/bin/chromium`).
+`python3 verifier/v2/run_browser.py` (requires Playwright and `/usr/bin/chromium`).
 The verifier covers typecheck/build, core workflows, downloads, modal Escape handling,
-legacy-map navigation, and desktop/mobile overflow and console/HTTP error gates.
+country/NHS navigation, and desktop/mobile overflow and console/HTTP error gates.
 
 ## Stack
 

@@ -496,7 +496,7 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
         </nav>
         <div className="nhs-header__actions">
           <button type="button" className="header-btn header-btn--ghost" onClick={() => setMethodOpen(true)}>Method &amp; honesty</button>
-          <button type="button" className="header-btn" onClick={onOpenExplorer}>Renovativ stock map</button>
+          <button type="button" className="header-btn" onClick={onOpenExplorer}>Back to country maps</button>
         </div>
       </header>
 
