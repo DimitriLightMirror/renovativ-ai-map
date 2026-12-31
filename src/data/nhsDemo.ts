@@ -1,4 +1,4 @@
-import { OSM_NHS_SITES } from './nhsOsmBuildings';
+import { complexSummarySites } from './hospitalComplexes';
 
 export type ScenarioId = 'heatwave' | 'humid' | 'future';
 export type NhsLayer = 'risk' | 'humidity' | 'thermal' | 'mitigation';
@@ -91,7 +91,7 @@ export interface MitigationOption {
 }
 
 // Real OSM footprints replace the earlier schematic offset points.
-export const NHS_SITES: NhsSite[] = OSM_NHS_SITES;
+export const NHS_SITES: NhsSite[] = complexSummarySites();
 
 export const MITIGATIONS: MitigationOption[] = [
   {

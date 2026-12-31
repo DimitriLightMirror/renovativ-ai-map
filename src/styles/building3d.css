@@ -64,3 +64,11 @@
 .b3d-toolbar { scrollbar-width: none; }
 .b3d-toolbar::-webkit-scrollbar { display: none; }
 .b3d-side { scrollbar-color: #34585a transparent; scrollbar-width: thin; }
+
+.complex-count-pill { font-size: 11px; background: rgba(88,201,185,.15); color: #9af0e1; border: 1px solid rgba(88,201,185,.45); border-radius: 20px; padding: 3px 9px; vertical-align: middle; margin-left: 6px; font-weight: 600; }
+.wing-list { max-height: 245px; overflow-y: auto; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; scrollbar-width: thin; scrollbar-color: #34585a transparent; }
+.wing-select-btn { width: 100%; text-align: left; background: #13292b; color: #dceee9; border: 1px solid #27494b; border-radius: 4px; padding: 6px 8px; cursor: pointer; }
+.wing-select-btn strong { display: block; font-size: 10.5px; white-space: normal; }
+.wing-select-btn span { display: block; font-size: 9.5px; color: #94b8b0; margin-top: 2px; }
+.wing-select-btn.is-active { border-color: #58c9b9; background: rgba(88,201,185,.16); }
+.wing-select-btn:hover { border-color: #58c9b9; }
