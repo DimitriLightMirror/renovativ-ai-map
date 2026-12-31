@@ -82,7 +82,7 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
     let best = NHS_SITES[0];
     let bestScore = -1;
     for (const s of NHS_SITES) {
-      const score = forecastFor(s, { scenario: 'heatwave', satelliteOn: true, horizonHours: 48, tempThreshold: 28, rhThreshold: 65 }).riskScore;
+      const score = forecastFor(s, { scenario: 'heatwave', satelliteOn: true, horizonHours: 48, tempThreshold: 28, rhThreshold: 56 }).riskScore;
       if (score > bestScore) { bestScore = score; best = s; }
     }
     return best.id;
@@ -578,7 +578,7 @@ export default function NhsWorkspace({ onOpenExplorer }: Props) {
             <div className="method-modal__head"><h2 id="method-title">Method, provenance &amp; scope honesty</h2><button type="button" className="icon-btn" aria-label="Close method notice" onClick={() => setMethodOpen(false)}>×</button></div>
             <p><strong>What is real:</strong> London geography, hospital campus names as approximate public landmarks, and the optional background layer derived from London EPC/address records bundled with Renovativ. Named hospitals are not confirmed participating NHS Trusts.</p>
             <p><strong>What is modelled:</strong> All 36 NHS building blocks, envelope parameters, BMS completeness, modelled land-surface-temperature anomalies, cloud masks, 24–72h indoor temperature/RH traces and mitigation effects. This page is a demonstrator for the proposed R&amp;D method, not an operational forecasting service.</p>
-            <p><strong>Thresholds:</strong> 28°C and 65% RH defaults are user-adjustable screening triggers for demonstrating prioritisation. They are not stated as universal NHS clinical limits and must be agreed with estates, clinical and infection-prevention teams, informed by relevant CIBSE/healthcare guidance.</p>
+            <p><strong>Thresholds:</strong> 28°C and 56% RH defaults are user-adjustable screening triggers for demonstrating prioritisation. They are not stated as universal NHS clinical limits and must be agreed with estates, clinical and infection-prevention teams, informed by relevant CIBSE/healthcare guidance.</p>
             <p><strong>Why satellite R&amp;D matters:</strong> external land-surface temperature is not indoor air temperature. The funded research must test downscaling, cloud-gap handling, latent humidity coupling and cross-estate transfer under controlled comparisons against weather- and BMS-only baselines.</p>
             <div className="modal-actions"><button type="button" className="btn-accent" onClick={() => setMethodOpen(false)}>Understood — return to demonstrator</button></div>
           </div>
