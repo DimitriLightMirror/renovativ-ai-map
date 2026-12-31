@@ -1,0 +1,35 @@
+/* NHS tab sits directly beside the country list without displacing it. */
+.app .region-selector {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.app .region-selector__btn {
+  white-space: nowrap;
+}
+.app .region-selector__btn--nhs {
+  font-weight: 650;
+  border-left-color: rgba(244, 241, 233, 0.25);
+  margin-left: 2px;
+}
+/* Keep closed off-canvas building detail panel inside map bounds. */
+.app .map-container {
+  overflow: hidden;
+}
+
+@media (max-width: 980px) {
+  .app .app-header {
+    height: auto;
+    min-height: var(--header-height);
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .app .app-header__search {
+    min-width: 170px;
+    flex: 1;
+  }
+  .app .region-selector {
+    order: 3;
+    flex: 1 0 100%;
+  }
+}
